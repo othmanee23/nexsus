@@ -70,6 +70,13 @@ export function RabatWebPage() {
               s'intègre à vos outils existants (CRM, ERP, paiement, WhatsApp Business, prise de rendez-vous) au lieu
               d'ajouter un outil isolé de plus.
             </p>
+            <p>
+              Votre entreprise utilise déjà Instagram ou WhatsApp pour communiquer avec ses clients ? Un site internet professionnel
+              peut compléter ces canaux en structurant votre offre, en renforçant votre visibilité sur Google et en facilitant les demandes commerciales.{' '}
+              <a className="underline underline-offset-4" href="/fr/insights/pourquoi-site-web-entreprise-instagram">
+                Découvrez pourquoi une entreprise a intérêt à disposer de son propre site web, même lorsqu'elle bénéficie déjà d'une présence active sur les réseaux sociaux.
+              </a>
+            </p>
           </div>
         </div>
       </section>

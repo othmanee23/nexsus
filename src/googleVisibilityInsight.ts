@@ -128,6 +128,7 @@ export const googleVisibilityInsight: Insight = {
     {"type":"paragraph","text":"Les informations relatives au nom de l'entreprise, à ses coordonnées, à ses horaires, à son activité et à sa zone d'intervention doivent être exactes et cohérentes."},
     {"type":"paragraph","text":"Les avis authentiques, les photographies professionnelles et les informations publiées sur le site peuvent compléter cette présence."},
     {"type":"paragraph","text":"Le référencement local ne remplace toutefois pas le référencement naturel du site internet. Les deux approches répondent à des besoins complémentaires."},
+    {"type": "paragraph", "text": "Les entreprises qui concentrent leur présence digitale sur les réseaux sociaux peuvent également bénéficier d'un site internet permettant de développer une visibilité complémentaire sur les moteurs de recherche.", "links": [{"text": "développer une visibilité complémentaire sur les moteurs de recherche", "href": "/fr/insights/pourquoi-site-web-entreprise-instagram"}]},
     {"type":"heading","level":2,"text":"12. Vos concurrents répondent mieux aux intentions de recherche"},
     {"type":"paragraph","text":"Lorsque votre site est correctement indexé et ne présente aucun obstacle technique majeur, son manque de visibilité peut simplement s'expliquer par la concurrence."},
     {"type":"paragraph","text":"Google doit sélectionner les résultats les plus pertinents parmi de nombreuses pages."},
