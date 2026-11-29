@@ -94,6 +94,7 @@ export const googleVisibilityInsight: Insight = {
     {"type":"paragraph","text":"Par exemple, une page consacrée au développement e-commerce peut renvoyer vers un guide expliquant l'optimisation du taux de conversion. Ce guide peut ensuite orienter le lecteur vers les services de développement web de l'entreprise."},
     {"type":"paragraph","text":"Cette organisation permet de créer des ensembles thématiques cohérents."},
     {"type":"paragraph","text":"Le maillage interne facilite la navigation, la découverte des pages et la compréhension des relations entre les différents sujets traités sur le site."},
+    {"type": "paragraph", "text": "Les entreprises de services peuvent notamment structurer leur présence digitale autour d'un site vitrine disposant de pages commerciales dédiées et d'une architecture pensée pour le référencement naturel.", "links": [{"text": "site vitrine disposant de pages commerciales dédiées", "href": "/fr/insights/creation-site-vitrine-maroc"}]},
     {"type":"heading","level":2,"text":"8. Votre site dépend excessivement de JavaScript"},
     {"type":"paragraph","text":"Les technologies modernes de développement web permettent de créer des interfaces riches et interactives."},
     {"type":"paragraph","text":"Cependant, certaines architectures reposent fortement sur l'exécution de JavaScript pour afficher le contenu principal, les liens et les métadonnées."},

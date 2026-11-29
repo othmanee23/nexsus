@@ -1,6 +1,7 @@
 import { ecommerceInsight } from './ecommerceInsight';
 import { googleVisibilityInsight } from './googleVisibilityInsight';
 import { websiteInstagramInsight } from './websiteInstagramInsight';
+import { showcaseWebsiteInsight } from './showcaseWebsiteInsight';
 
 export type InsightCategorySlug = 'projects' | 'technology' | 'brand-creative' | 'ventures';
 export type DivisionSlug = 'projects' | 'technology' | 'amaris' | 'ventures';
@@ -100,6 +101,7 @@ export const INSIGHT_CATEGORIES: InsightCategory[] = [
 ];
 
 export const INSIGHTS: Insight[] = [
+  showcaseWebsiteInsight,
   websiteInstagramInsight,
   googleVisibilityInsight,
   ecommerceInsight,

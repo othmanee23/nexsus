@@ -87,6 +87,13 @@ export function RabatWebPage() {
           <div className="section-head">
             <h2>Nos offres de création site web Rabat</h2>
             <p>Du site vitrine à la plateforme métier, nous choisissons la technologie selon votre besoin, pas l'inverse.</p>
+            <p>
+              Un site vitrine peut constituer un véritable outil de développement commercial lorsqu'il associe présentation
+              de l'entreprise, référencement naturel et génération de prospects.{' '}
+              <a className="underline underline-offset-4" href="/fr/insights/creation-site-vitrine-maroc">
+                Découvrez comment évaluer les avantages et la rentabilité d'un site vitrine professionnel au Maroc.
+              </a>
+            </p>
           </div>
           <div className="grid grid-3">
             <article className="card">

@@ -14,6 +14,7 @@ import { getSeoMetadata, INDEXABLE_ROUTES, MULTILINGUAL_ROUTES } from '../src/se
 import { RABAT_WEB_ROUTE } from '../src/serviceRoutes';
 import { googleVisibilityInsight } from '../src/googleVisibilityInsight';
 import { websiteInstagramInsight } from '../src/websiteInstagramInsight';
+import { showcaseWebsiteInsight } from '../src/showcaseWebsiteInsight';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const REPORT_PATH = join(ROOT, 'reports', 'internal-link-report.md');
@@ -100,6 +101,7 @@ for (const page of pages) {
     addLink(page.route, '/fr/technology');
     addLink(page.route, getInsightPath(googleVisibilityInsight));
     addLink(page.route, getInsightPath(websiteInstagramInsight));
+    addLink(page.route, getInsightPath(showcaseWebsiteInsight));
   }
 
   if (page.baseRoute === '/insights') {

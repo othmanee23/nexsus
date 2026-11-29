@@ -105,6 +105,7 @@ export const websiteInstagramInsight: Insight = {
     {"type": "paragraph", "text": "Un site vitrine convient notamment aux entreprises qui souhaitent présenter leurs prestations, renforcer leur crédibilité et générer des demandes de contact."},
     {"type": "paragraph", "text": "Il peut comprendre une présentation de l'entreprise, des pages de services, un portfolio et des informations de contact."},
     {"type": "paragraph", "text": "Pour un consultant, une agence, un cabinet ou une entreprise de services, cette structure peut constituer un point de départ pertinent."},
+    {"type": "paragraph", "text": "Pour les entreprises qui souhaitent avant tout présenter leurs prestations et générer des demandes commerciales, la création d'un site vitrine professionnel peut constituer une première étape adaptée.", "links": [{"text": "création d'un site vitrine professionnel", "href": "/fr/insights/creation-site-vitrine-maroc"}]},
     {"type": "heading", "level": 3, "text": "Le site catalogue"},
     {"type": "paragraph", "text": "Un site catalogue permet de présenter des produits de manière organisée sans nécessairement intégrer un paiement en ligne."},
     {"type": "paragraph", "text": "Les clients peuvent consulter les références, comparer les caractéristiques et contacter l'entreprise pour obtenir un devis ou confirmer une commande."},
