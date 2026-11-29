@@ -1,17 +1,15 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Instagram, Phone } from 'lucide-react';
+import { Instagram, Linkedin, Phone } from 'lucide-react';
 import { NexsusLogo } from './NexsusLogo';
 import {
   ADDRESS_LINES,
-  AMARIS_INSTAGRAM_URL,
   CONTACT_EMAIL,
   CONTACT_PHONE,
-  FORMATTED_SECONDARY_PHONE,
   FORMATTED_PHONE,
   INSTAGRAM_URL,
   LEGAL_NAME,
-  SECONDARY_PHONE,
+  LINKEDIN_URL,
 } from '../config';
 import { copy, Language } from '../i18n';
 
@@ -96,13 +94,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenContact, langu
               {FORMATTED_PHONE}
             </a>
             <a
-              href={`tel:${SECONDARY_PHONE}`}
-              className="inline-flex items-center gap-2 hover:text-black hover:translate-x-1 transition-all w-fit cursor-pointer"
-            >
-              <Phone className="w-3 h-3" />
-              {FORMATTED_SECONDARY_PHONE}
-            </a>
-            <a
               href={INSTAGRAM_URL}
               target="_blank"
               rel="noopener noreferrer"
@@ -112,13 +103,13 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenContact, langu
               @THE_NEXSUS_
             </a>
             <a
-              href={AMARIS_INSTAGRAM_URL}
+              href={LINKEDIN_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 hover:text-black hover:translate-x-1 transition-all w-fit cursor-pointer"
             >
-              <Instagram className="w-3 h-3" />
-              @AMARIS_FROM_NEXSUS
+              <Linkedin className="w-3 h-3" aria-hidden="true" />
+              LinkedIn
             </a>
           </motion.div>
 

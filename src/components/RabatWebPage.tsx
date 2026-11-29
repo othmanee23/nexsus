@@ -1,4 +1,5 @@
 import './RabatWebPage.css';
+import { ContactForm } from './ContactForm';
 
 export function RabatWebPage() {
   return (
@@ -22,7 +23,7 @@ export function RabatWebPage() {
             et construits autour de la façon dont votre activité fonctionne vraiment.
           </p>
           <div className="hero-actions">
-            <a href="#contact" className="btn btn-dark">Demander un devis gratuit →</a>
+            <a href="#demander-un-devis" className="btn btn-dark">Demander un devis gratuit →</a>
             <a href="#services" className="btn btn-light">Voir nos offres</a>
           </div>
           <div className="hero-facts">
@@ -30,6 +31,15 @@ export function RabatWebPage() {
             <div><strong>FR · AR · EN</strong><span>Sites multilingues natifs</span></div>
             <div><strong>SEO inclus</strong><span>Dès la mise en ligne</span></div>
             <div><strong>48 h</strong><span>Devis création site web Rabat</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="demander-un-devis" aria-labelledby="rabat-contact-heading">
+        <div className="container">
+          <div className="mx-auto max-w-3xl">
+            <h2 id="rabat-contact-heading" className="mb-8">Demander un devis gratuit</h2>
+            <ContactForm language="fr" initialDivision="technology" />
           </div>
         </div>
       </section>

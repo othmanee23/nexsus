@@ -85,7 +85,7 @@
   .prose strong { color: var(--black); font-weight: 600; }
 
   /* Cards grid */
-  .grid { display: grid; gap: 1px; background: var(--grey-200); border: 1px solid var(--grey-200); border-radius: 20px; overflow: hidden; }
+  .container > .grid { display: grid; gap: 1px; background: var(--grey-200); border: 1px solid var(--grey-200); border-radius: 20px; overflow: hidden; }
   .grid-3 { grid-template-columns: repeat(3, 1fr); }
   .grid-2 { grid-template-columns: repeat(2, 1fr); }
   @media (max-width: 960px) { .grid-3 { grid-template-columns: repeat(2, 1fr); } }
@@ -110,7 +110,7 @@
   /* Dark band */
   .dark { background: var(--black); color: var(--white); border-top: none !important; }
   .dark .section-head p, .dark .muted { color: #bdbdbd; }
-  .dark .grid { background: #2a2a2a; border-color: #2a2a2a; }
+  .dark .container > .grid { background: #2a2a2a; border-color: #2a2a2a; }
   .dark .card { background: var(--black); }
   .dark .card p, .dark .card ul { color: #bdbdbd; }
   .dark .card .num { color: #8a8a8a; }
