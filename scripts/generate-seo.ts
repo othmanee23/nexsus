@@ -152,7 +152,7 @@ const renderSitemapHtml = (items: SitemapItem[]) => {
             return `<li data-sitemap-row>
               <a href="${escapeHtml(metadata.canonical)}">
                 <span class="page-title" lang="${metadata.language}" dir="auto">${escapeHtml(title)}</span>
-                <span class="path">${escapeHtml(route)}</span>
+                <span class="path">${escapeHtml(new URL(metadata.canonical).pathname)}</span>
               </a>
               <span class="meta">${language} <time datetime="${lastmod}">${lastmod}</time></span>
             </li>`;
