@@ -15,6 +15,7 @@ import { RABAT_WEB_ROUTE } from '../src/serviceRoutes';
 import { googleVisibilityInsight } from '../src/googleVisibilityInsight';
 import { websiteInstagramInsight } from '../src/websiteInstagramInsight';
 import { showcaseWebsiteInsight } from '../src/showcaseWebsiteInsight';
+import { websiteRedesignInsight } from '../src/websiteRedesignInsight';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const REPORT_PATH = join(ROOT, 'reports', 'internal-link-report.md');
@@ -95,13 +96,17 @@ for (const page of pages) {
     getInsightsByDivision(division).slice(0, 3).forEach((insight) => addLink(page.route, getInsightPath(insight)));
   }
 
-  if (page.baseRoute === '/technology') addLink(page.route, RABAT_WEB_ROUTE);
+  if (page.baseRoute === '/technology') {
+    addLink(page.route, RABAT_WEB_ROUTE);
+    addLink(page.route, getInsightPath(websiteRedesignInsight));
+  }
   if (page.baseRoute === RABAT_WEB_ROUTE) {
     addLink(page.route, '/fr');
     addLink(page.route, '/fr/technology');
     addLink(page.route, getInsightPath(googleVisibilityInsight));
     addLink(page.route, getInsightPath(websiteInstagramInsight));
     addLink(page.route, getInsightPath(showcaseWebsiteInsight));
+    addLink(page.route, getInsightPath(websiteRedesignInsight));
   }
 
   if (page.baseRoute === '/insights') {

@@ -4,6 +4,7 @@ import type { Language } from '../i18n';
 import { getInsightPath, getInsightsByDivision, INSIGHT_CATEGORIES, type DivisionSlug } from '../insights';
 import { ecommerceInsight } from '../ecommerceInsight';
 import { googleVisibilityInsight } from '../googleVisibilityInsight';
+import { websiteRedesignInsight } from '../websiteRedesignInsight';
 import { RABAT_WEB_LABEL, RABAT_WEB_ROUTE } from '../serviceRoutes';
 import { DIVISION_LANDING_CONTENT, type DivisionParagraph } from '../divisionContent';
 import { Breadcrumbs } from './Breadcrumbs';
@@ -160,6 +161,14 @@ export const DivisionPage = ({
               Pourquoi votre site web n'apparaît pas sur Google ?
             </a>
           </p>
+          {!relatedInsights.some((insight) => insight.slug === websiteRedesignInsight.slug) && (
+            <p>
+              {language === 'fr' ? 'À lire : ' : 'Read our French guide to '}
+              <a className="underline underline-offset-4" href={getInsightPath(websiteRedesignInsight)} lang="fr-MA">
+                la refonte de site internet
+              </a>
+            </p>
+          )}
         </div>
       )}
 

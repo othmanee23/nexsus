@@ -142,6 +142,7 @@ export const googleVisibilityInsight: Insight = {
     {"type":"paragraph","text":"La suppression de contenus importants, la modification des balises canoniques, les erreurs de navigation et les changements involontaires des directives d'indexation peuvent également affecter les performances organiques."},
     {"type":"paragraph","text":"Avant une migration, l'entreprise doit identifier les pages existantes, leurs performances et les liens qui pointent vers elles."},
     {"type":"paragraph","text":"Après la mise en ligne, elle doit vérifier les redirections, les codes HTTP, les métadonnées, le sitemap et l'accessibilité des pages."},
+    {"type": "paragraph", "text": "Lorsqu'une modernisation devient nécessaire, la refonte doit être accompagnée d'une stratégie de migration permettant de préserver les URL importantes, les contenus utiles et les acquis du référencement naturel.", "links": [{"text": "stratégie de migration", "href": "/fr/insights/refonte-site-internet-maroc"}]},
     {"type":"paragraph","text":"Une refonte doit préserver les acquis SEO tout en améliorant la plateforme."},
     {"type":"heading","level":2,"text":"Comment identifier précisément ce qui bloque votre référencement ?"},
     {"type":"paragraph","text":"La meilleure approche consiste à réaliser un diagnostic structuré plutôt qu'à modifier plusieurs éléments du site simultanément."},

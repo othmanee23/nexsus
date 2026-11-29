@@ -115,6 +115,12 @@ export function RabatWebPage() {
               <span className="num">04</span>
               <h3>Refonte de site existant</h3>
               <p>Votre site est lent, vieillissant ou invisible sur Google ? Notre service de refonte et de création site web Rabat le modernise en préservant votre référencement grâce à un plan de redirections maîtrisé.</p>
+              <p>
+                Votre entreprise dispose déjà d'un site internet, mais celui-ci ne répond plus à vos objectifs commerciaux ?
+                Notre guide consacré à la{' '}
+                <a className="underline underline-offset-4" href="/fr/insights/refonte-site-internet-maroc">refonte de sites web</a>{' '}
+                explique comment identifier les limitations de votre plateforme et choisir entre une optimisation ciblée et une reconstruction complète.
+              </p>
             </article>
             <article className="card">
               <span className="num">05</span>

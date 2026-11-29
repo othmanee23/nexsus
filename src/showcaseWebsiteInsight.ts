@@ -156,6 +156,7 @@ export const showcaseWebsiteInsight: Insight = {
     {"type": "paragraph", "text": "Ces questions sont particulièrement importantes lorsque l'entreprise envisage de changer de prestataire ou d'ajouter de nouvelles fonctionnalités."},
     {"type": "paragraph", "text": "La maintenance doit également être définie. Selon la technologie utilisée, elle peut inclure des mises à jour, des sauvegardes, des vérifications de sécurité et des corrections techniques."},
     {"type": "paragraph", "text": "Un site internet professionnel doit pouvoir évoluer avec l'entreprise sans créer une dépendance inutile à un outil ou à un prestataire."},
+    {"type": "paragraph", "text": "Lorsque l'architecture existante ne permet plus d'accompagner les besoins de l'entreprise, une refonte peut être envisagée afin de moderniser l'expérience utilisateur et de préserver les performances commerciales et SEO.", "links": [{"text": "refonte", "href": "/fr/insights/refonte-site-internet-maroc"}]},
     {"type": "heading", "level": 2, "text": "Comment mesurer les performances d'un site vitrine ?"},
     {"type": "paragraph", "text": "Le suivi des performances permet de comprendre si le site contribue réellement aux objectifs commerciaux de l'entreprise."},
     {"type": "paragraph", "text": "Le nombre de visiteurs constitue un indicateur utile, mais il ne suffit pas à évaluer la qualité des résultats."},
