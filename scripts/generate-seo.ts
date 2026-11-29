@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { INSIGHTS, INSIGHT_CATEGORIES, getInsightCategory, getInsightsByCategory } from '../src/insights';
 import { getSeoMetadata, INDEXABLE_ROUTES, MULTILINGUAL_ROUTES, type SeoMetadata } from '../src/seo';
 import type { Language } from '../src/i18n';
+import { RABAT_WEB_ROUTE } from '../src/serviceRoutes';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const outputCandidates = [
@@ -19,6 +20,7 @@ const ROUTE_LAST_MODIFIED: Partial<Record<string, string>> = {
   '/privacy': '2026-11-01',
   '/terms': '2026-11-01',
   '/ai-transparency': '2026-11-01',
+  [RABAT_WEB_ROUTE]: '2026-11-29',
 };
 const LANGUAGES: Language[] = ['en', 'fr', 'ar'];
 
@@ -142,7 +144,7 @@ const renderSitemapHtml = (items: SitemapItem[]) => {
   const rows = items.map((item) => `
               <tr data-sitemap-row>
                 <td>${sitemapContentType(item)}</td>
-                <td>${sitemapLanguage(item.language)}</td>
+                <td>${sitemapLanguage(item.metadata.language === 'fr-MA' ? 'fr' : item.language)}</td>
                 <td><a href="${escapeHtml(item.metadata.canonical)}">${escapeHtml(item.metadata.canonical)}</a></td>
                 <td>${item.lastmod}</td>
               </tr>`).join('');

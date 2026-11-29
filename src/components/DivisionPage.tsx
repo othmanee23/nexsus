@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import type { Language } from '../i18n';
 import { getInsightsByDivision, INSIGHT_CATEGORIES, type DivisionSlug } from '../insights';
+import { RABAT_WEB_LABEL, RABAT_WEB_ROUTE } from '../serviceRoutes';
 import { DIVISION_LANDING_CONTENT, type DivisionParagraph } from '../divisionContent';
 import { Breadcrumbs } from './Breadcrumbs';
 import { DIVISIONS_BY_LANGUAGE } from './DivisionsGrid';
@@ -77,6 +78,11 @@ export const DivisionPage = ({
             <a href={insightCategoryPath} onClick={(event) => navigate(event, insightCategoryPath)}>
               {language === 'en' ? content.secondaryCta : t.related}<ArrowUpRight aria-hidden="true" />
             </a>
+            {slug === 'technology' && (
+              <a href={RABAT_WEB_ROUTE} lang="fr-MA">
+                {RABAT_WEB_LABEL}<ArrowUpRight aria-hidden="true" />
+              </a>
+            )}
           </div>
         </div>
         <ResponsiveServiceImage

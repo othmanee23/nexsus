@@ -10,6 +10,7 @@ import {
 } from '../src/insights';
 import type { Language } from '../src/i18n';
 import { getSeoMetadata, INDEXABLE_ROUTES, MULTILINGUAL_ROUTES } from '../src/seo';
+import { RABAT_WEB_ROUTE } from '../src/serviceRoutes';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const REPORT_PATH = join(ROOT, 'reports', 'internal-link-report.md');
@@ -88,6 +89,12 @@ for (const page of pages) {
     const category = INSIGHT_CATEGORIES.find((item) => item.division === division)!;
     addLink(page.route, '/insights/' + category.slug);
     getInsightsByDivision(division).slice(0, 3).forEach((insight) => addLink(page.route, '/insights/' + insight.slug));
+  }
+
+  if (page.baseRoute === '/technology') addLink(page.route, RABAT_WEB_ROUTE);
+  if (page.baseRoute === RABAT_WEB_ROUTE) {
+    addLink(page.route, '/fr');
+    addLink(page.route, '/fr/technology');
   }
 
   if (page.baseRoute === '/insights') {

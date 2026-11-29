@@ -1,6 +1,7 @@
 import { ADDRESS_TEXT, CONTACT_EMAIL, CONTACT_PHONE, LEGAL_NAME, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from './config';
 import { INSIGHTS, INSIGHT_CATEGORIES, getInsight, getInsightCategory, getInsightsByCategory } from './insights';
 import type { Language } from './i18n';
+import { RABAT_WEB_LABEL, RABAT_WEB_ROUTE } from './serviceRoutes';
 
 export interface SeoMetadata {
   title: string;
@@ -251,6 +252,24 @@ export const getSeoMetadata = (route: string, language: Language = 'en'): SeoMet
     };
   }
 
+  if (cleanRoute === RABAT_WEB_ROUTE) {
+    return {
+      title: 'Création site web Rabat | NEXSUS Technology',
+      description: 'NEXSUS Technology crée à Rabat des sites vitrines, boutiques en ligne et plateformes sur mesure, avec référencement local. Demandez un devis gratuit.',
+      canonical: absoluteUrl(RABAT_WEB_ROUTE),
+      image: DEFAULT_IMAGE,
+      type: 'website',
+      robots: INDEXABLE_ROBOTS,
+      language: 'fr-MA',
+      alternates: [],
+      structuredData: [breadcrumbSchema([
+        { name: 'Accueil', path: '/fr' },
+        { name: 'NEXSUS Technology', path: '/fr/technology' },
+        { name: RABAT_WEB_LABEL, path: RABAT_WEB_ROUTE },
+      ])],
+    };
+  }
+
   if (cleanRoute === '/insights') {
     return {
       title: 'Insights | NEXSUS',
@@ -388,6 +407,7 @@ export const INDEXABLE_ROUTES = [
   '/terms',
   '/ai-transparency',
   ...Object.keys(DIVISION_SEO).map((slug) => '/' + slug),
+  RABAT_WEB_ROUTE,
   '/insights',
   ...INSIGHT_CATEGORIES.map((category) => '/insights/' + category.slug),
   ...INSIGHTS.map((insight) => '/insights/' + insight.slug),

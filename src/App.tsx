@@ -8,6 +8,7 @@ import { FAQSection } from './components/FAQSection';
 import { ClientsSection } from './components/ClientsSection';
 import type { DivisionSlug, InsightCategorySlug } from './insights';
 import { LANGUAGES, Language } from './i18n';
+import { RABAT_WEB_ROUTE } from './serviceRoutes';
 
 const ContactModal = lazy(() =>
   import('./components/ContactModal').then((module) => ({ default: module.ContactModal })),
@@ -17,6 +18,9 @@ const ContactPage = lazy(() =>
 );
 const DivisionPage = lazy(() =>
   import('./components/DivisionPage').then((module) => ({ default: module.DivisionPage })),
+);
+const RabatWebPage = lazy(() =>
+  import('./components/RabatWebPage').then((module) => ({ default: module.RabatWebPage })),
 );
 const InsightsPage = lazy(() =>
   import('./components/InsightsPage').then((module) => ({ default: module.InsightsPage })),
@@ -57,6 +61,7 @@ export const App: React.FC = () => {
     const cleanPath = path === '/' ? '' : path.replace(/^\/?/, '/');
     if (
       cleanPath.startsWith('/insights')
+      || cleanPath === RABAT_WEB_ROUTE
       || ['/privacy', '/terms', '/ai-transparency', '/sitemap'].includes(cleanPath)
     ) return cleanPath;
     return targetLanguage === 'en' ? cleanPath || '/' : `/${targetLanguage}${cleanPath || ''}`;
@@ -144,6 +149,8 @@ export const App: React.FC = () => {
       </main>
     ) : route === '/contact' ? (
       <ContactPage language={language} />
+    ) : route === RABAT_WEB_ROUTE ? (
+      <RabatWebPage />
     ) : divisionMatch ? (
       <DivisionPage
         slug={divisionMatch[1] as DivisionSlug}
