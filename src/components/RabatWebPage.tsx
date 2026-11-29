@@ -28,9 +28,9 @@ export function RabatWebPage() {
           </div>
           <div className="hero-facts">
             <div><strong>100 % sur mesure</strong><span>Aucun template revendu</span></div>
-            <div><strong>FR · AR · EN</strong><span>Sites multilingues natifs</span></div>
-            <div><strong>SEO inclus</strong><span>Dès la mise en ligne</span></div>
-            <div><strong>48 h</strong><span>Devis création site web Rabat</span></div>
+            <div><strong>FR · AR · EN</strong><span>Options multilingues</span></div>
+            <div><strong>SEO technique</strong><span>Les bases incluses</span></div>
+            <div><strong>2 jours ouvrés</strong><span>Premier retour</span></div>
           </div>
         </div>
       </section>
@@ -110,7 +110,7 @@ export function RabatWebPage() {
             <article className="card">
               <span className="num">06</span>
               <h3>SEO local &amp; maintenance</h3>
-              <p>Référencement naturel, fiche Google Business Profile, hébergement, sauvegardes, mises à jour de sécurité et évolutions continues après la mise en ligne.</p>
+              <p>Selon vos besoins, le devis peut inclure le référencement local, la gestion de votre fiche Google Business Profile, l’hébergement, les sauvegardes et la maintenance.</p>
             </article>
           </div>
         </div>
@@ -146,7 +146,7 @@ export function RabatWebPage() {
             </li>
             <li>
               <h3>Suivi &amp; croissance</h3>
-              <p>Après la création site web Rabat : formation de vos équipes, maintenance, rapports de performance et améliorations continues basées sur les données réelles.</p>
+              <p>Après la mise en ligne, le devis peut prévoir la formation de vos équipes, la maintenance et le suivi des performances.</p>
             </li>
           </ol>
         </div>
@@ -156,8 +156,8 @@ export function RabatWebPage() {
       <section className="dark">
         <div className="container">
           <div className="section-head">
-            <h2>Ce qui est inclus dans chaque <span className="serif">création site web Rabat</span></h2>
-            <p>Des standards professionnels, quelle que soit la taille de votre projet de création site web Rabat.</p>
+            <h2>Les bases du projet et les <span className="serif">options sur devis</span></h2>
+            <p>Le cadrage, le design adapté aux mobiles, le développement, les bases du référencement technique, les tests et la mise en ligne sont inclus dans chaque projet.</p>
           </div>
           <div className="grid grid-3">
             <article className="card">
@@ -178,17 +178,17 @@ export function RabatWebPage() {
             <article className="card">
               <span className="num">→</span>
               <h3>Sécurité</h3>
-              <p>Certificat SSL, protection des formulaires, sauvegardes régulières et bonnes pratiques de protection des données personnelles.</p>
+              <p>Certificat SSL, protection des formulaires et bonnes pratiques de protection des données personnelles. Le devis précise les modalités de sauvegarde.</p>
             </article>
             <article className="card">
               <span className="num">→</span>
               <h3>Multilingue</h3>
-              <p>Français, arabe (lecture de droite à gauche) et anglais, avec des URL dédiées et des balises hreflang correctement configurées.</p>
+              <p>Selon les langues retenues au devis, votre site peut être proposé en français, en arabe (de droite à gauche) et en anglais, avec des URL dédiées et les balises hreflang adaptées.</p>
             </article>
             <article className="card">
               <span className="num">→</span>
               <h3>Autonomie</h3>
-              <p>Un back-office simple et une formation pour modifier vos textes, photos, produits ou articles sans dépendre d'un développeur.</p>
+              <p>Le devis peut inclure un back-office et une formation pour vous permettre de modifier vos textes, photos, produits ou articles.</p>
             </article>
           </div>
         </div>
@@ -203,10 +203,9 @@ export function RabatWebPage() {
           </div>
           <div className="prose">
             <p>
-              Un site invisible ne rapporte rien. C'est pourquoi chaque projet de création site web Rabat que nous menons intègre
-              une stratégie de <strong>référencement local</strong> : pages optimisées pour vos services et vos quartiers,
-              fiche Google Business Profile complète, cohérence de vos coordonnées sur les annuaires et contenus qui répondent
-              aux vraies questions de vos clients.
+              Chaque projet comprend les bases du référencement technique. Selon vos objectifs, le devis peut aussi prévoir une stratégie
+              de <strong>référencement local</strong>, avec des pages adaptées à vos services et quartiers, la gestion de votre fiche Google
+              Business Profile et la mise à jour de vos coordonnées dans les annuaires.
             </p>
             <p>
               Notre objectif est simple : que votre entreprise apparaisse lorsqu'un prospect recherche votre service à Rabat,
@@ -279,7 +278,7 @@ export function RabatWebPage() {
             <li><strong>Une vision business :</strong> nous mesurons le succès en demandes, ventes et rendez-vous, pas en pages.</li>
             <li><strong>Au-delà du site :</strong> automatisation, données et intégrations grâce à l'expertise NEXSUS Technology.</li>
             <li><strong>Transparence :</strong> devis détaillé, planning clair et points d'avancement réguliers.</li>
-            <li><strong>Propriété totale :</strong> votre nom de domaine, vos contenus et votre code vous appartiennent.</li>
+            <li><strong>Droits et licences :</strong> le nom de domaine est enregistré à votre nom. Les droits sur les livrables et les licences tierces sont précisés dans le devis.</li>
           </ul>
         </div>
       </section>
@@ -299,8 +298,8 @@ export function RabatWebPage() {
             </p>
             <p>
               Plutôt que d'imposer des forfaits rigides, nous construisons une proposition adaptée à votre besoin réel, avec la
-              possibilité de lancer une première version rapidement puis de la faire évoluer. Décrivez-nous votre projet de
-              création site web Rabat et recevez votre devis détaillé sous 48 heures.
+              possibilité de lancer une première version puis de la faire évoluer. Décrivez-nous votre projet. Nous vous répondons
+              sous deux jours ouvrés pour faire le point sur vos besoins.
             </p>
           </div>
         </div>
@@ -320,31 +319,31 @@ export function RabatWebPage() {
             </details>
             <details>
               <summary>Quel est le prix d'une création site web Rabat pour un site vitrine ?</summary>
-              <p>Pour un site vitrine de 5 à 10 pages, comptez à partir de [XXXX] MAD HT. Ce prix comprend le design sur mesure, la version mobile, l'optimisation SEO de base, le formulaire de contact et la mise en ligne. Le tarif final de votre création site web Rabat varie selon le nombre de pages, de langues et la rédaction des contenus.</p>
+              <p>Un site vitrine de 5 à 10 pages fait l’objet d’un devis gratuit et sans engagement. Le budget dépend du nombre de pages, des langues, des contenus à préparer et des fonctionnalités souhaitées.</p>
             </details>
             <details>
               <summary>Quel budget prévoir pour un site e-commerce à Rabat ?</summary>
-              <p>Une boutique en ligne démarre à partir de [XXXX] MAD HT. Le prix dépend du nombre de produits, du paiement en ligne (CMI, carte bancaire, paiement à la livraison), de la gestion des stocks et des intégrations avec vos transporteurs ou votre logiciel de gestion. Une plateforme sur mesure fait l'objet d'un devis de création site web Rabat spécifique.</p>
+              <p>Le prix d’une boutique en ligne est établi sur devis. Il dépend notamment de la taille du catalogue, des modes de paiement et de livraison, ainsi que des intégrations nécessaires, par exemple avec votre outil de gestion des stocks.</p>
             </details>
             <details>
               <summary>Que comprend le prix d'une création site web Rabat ?</summary>
-              <p>Chaque devis détaille clairement ce qui est inclus : cadrage, maquettes, développement, intégration des contenus, optimisation SEO, tests, mise en ligne et formation à l'administration. Le nom de domaine, l'hébergement et la maintenance sont indiqués à part ou inclus selon la formule choisie, pour que vous sachiez exactement ce que vous payez.</p>
+              <p>Chaque projet comprend le cadrage, le design adapté aux mobiles, le développement, les bases du référencement technique, les tests et la mise en ligne. Le devis précise les options selon le projet, comme la rédaction, les langues supplémentaires, la fiche Google Business Profile, le back-office et la formation, ainsi que l’hébergement, les sauvegardes et la maintenance. Le nom de domaine est enregistré à votre nom. Les droits sur les livrables et les licences tierces sont précisés dans le devis.</p>
             </details>
             <details>
               <summary>Y a-t-il des frais après la mise en ligne ?</summary>
-              <p>Les seuls frais récurrents sont le renouvellement annuel du nom de domaine et l'hébergement. La maintenance (mises à jour, sauvegardes, sécurité, petites évolutions) est proposée en option sous forme de forfait mensuel ou annuel. Aucun frais caché : tout est précisé dans le devis de votre création site web Rabat.</p>
+              <p>Le devis précise les frais récurrents applicables à votre projet, comme le renouvellement du nom de domaine, l’hébergement, les licences tierces et la maintenance si vous choisissez cette option.</p>
             </details>
             <details>
               <summary>Le devis est-il gratuit et sans engagement ?</summary>
-              <p>Oui. Après un premier échange sur vos besoins, nous vous envoyons sous 48 heures un devis de création site web Rabat gratuit, détaillé et sans engagement, avec le planning et les options possibles.</p>
+              <p>Oui. Nous vous répondons sous deux jours ouvrés pour faire le point sur votre projet. Après ce premier échange, nous vous transmettons un devis détaillé, gratuit et sans engagement.</p>
             </details>
             <details>
               <summary>Quel est le délai pour une création site web Rabat ?</summary>
-              <p>Comptez généralement 2 à 4 semaines pour un site vitrine, 4 à 8 semaines pour un site e-commerce et davantage pour une plateforme sur mesure. Le planning exact est fixé dès le cadrage et dépend aussi de la disponibilité des contenus.</p>
+              <p>À titre indicatif, prévoyez 2 à 4 semaines pour un site vitrine et 4 à 8 semaines pour une boutique en ligne, à compter de la validation du périmètre et de la réception des contenus nécessaires. Le planning d’une plateforme sur mesure est défini au cadrage.</p>
             </details>
             <details>
               <summary>Mon site sera-t-il bien référencé sur Google ?</summary>
-              <p>Chaque site est livré avec des bases SEO solides : structure Hn, balises, données structurées, vitesse, version mobile, plan de site et fiche Google Business Profile. Le positionnement dépend ensuite de la concurrence et du travail de contenu, que nous pouvons prendre en charge.</p>
+              <p>Chaque site comprend les bases du référencement technique, comme la structure des titres, les balises, la performance et le sitemap. Le référencement local et la fiche Google Business Profile peuvent être prévus au devis. Le positionnement dépend aussi des contenus et de la concurrence.</p>
             </details>
             <details>
               <summary>Pouvez-vous créer un site en français, en arabe et en anglais ?</summary>
@@ -368,8 +367,8 @@ export function RabatWebPage() {
           <p className="eyebrow">Parlons de votre projet</p>
           <h2>Prêt à lancer votre <span className="serif">création site web Rabat</span> ?</h2>
           <p className="muted">
-            Présentez-nous votre activité et vos objectifs. Nous revenons vers vous avec des recommandations concrètes pour votre création site web Rabat
-            et un devis gratuit sous 48 heures.
+            Présentez-nous votre activité et vos objectifs. Nous vous répondons sous deux jours ouvrés pour faire le point sur votre projet,
+            puis nous vous transmettons un devis gratuit et sans engagement après ce premier échange.
           </p>
           <div className="hero-actions">
             <a href="mailto:contact@nexsus.ma?subject=Devis%20cr%C3%A9ation%20site%20web%20Rabat" className="btn btn-white">contact@nexsus.ma</a>
