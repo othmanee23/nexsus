@@ -1,5 +1,5 @@
 import { ADDRESS_TEXT, CONTACT_EMAIL, CONTACT_PHONE, LEGAL_NAME, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from './config';
-import { INSIGHTS, INSIGHT_CATEGORIES, getInsight, getInsightCategory, getInsightsByCategory } from './insights';
+import { INSIGHTS, INSIGHT_CATEGORIES, getInsight, getInsightPath, getInsightCategory, getInsightsByCategory } from './insights';
 import type { Language } from './i18n';
 import { RABAT_WEB_LABEL, RABAT_WEB_ROUTE } from './serviceRoutes';
 
@@ -308,9 +308,9 @@ export const getSeoMetadata = (route: string, language: Language = 'en'): SeoMet
     };
   }
 
-  const articleMatch = cleanRoute.match(/^\/insights\/([^/]+)$/);
+  const articleMatch = cleanRoute.match(/^\/(?:fr\/)?insights\/([^/]+)$/);
   const insight = articleMatch ? getInsight(articleMatch[1]) : undefined;
-  if (insight) {
+  if (insight && cleanRoute === getInsightPath(insight)) {
     const category = getInsightCategory(insight.primaryCategory)!;
     const articleSchema = {
       '@context': 'https://schema.org',
@@ -324,6 +324,7 @@ export const getSeoMetadata = (route: string, language: Language = 'en'): SeoMet
       publisher: { '@id': SITE_URL + '/#organization' },
       mainEntityOfPage: { '@type': 'WebPage', '@id': insight.canonicalUrl },
       articleSection: category.label,
+      inLanguage: insight.language ?? 'en-MA',
       keywords: insight.topics,
     };
     return {
@@ -334,7 +335,7 @@ export const getSeoMetadata = (route: string, language: Language = 'en'): SeoMet
       imageAlt: insight.featuredImageAlt,
       type: 'article',
       robots: INDEXABLE_ROBOTS,
-      language: 'en-MA',
+      language: insight.language ?? 'en-MA',
       alternates: [],
       structuredData: [
         articleSchema,
@@ -342,7 +343,7 @@ export const getSeoMetadata = (route: string, language: Language = 'en'): SeoMet
           { name: 'Home', path: '/' },
           { name: 'Insights', path: '/insights' },
           { name: category.label, path: '/insights/' + category.slug },
-          { name: insight.title, path: '/insights/' + insight.slug },
+          { name: insight.title, path: getInsightPath(insight) },
         ]),
       ],
     };
@@ -410,12 +411,12 @@ export const INDEXABLE_ROUTES = [
   RABAT_WEB_ROUTE,
   '/insights',
   ...INSIGHT_CATEGORIES.map((category) => '/insights/' + category.slug),
-  ...INSIGHTS.map((insight) => '/insights/' + insight.slug),
+  ...INSIGHTS.map(getInsightPath),
 ];
 
 export const MULTILINGUAL_ROUTES = ['/', '/about', ...Object.keys(DIVISION_SEO).map((slug) => '/' + slug), '/contact'];
 
-export const formatPublishedDate = (date: string) => new Intl.DateTimeFormat('en', {
+export const formatPublishedDate = (date: string, locale = 'en') => new Intl.DateTimeFormat(locale, {
   month: 'long',
   day: 'numeric',
   year: 'numeric',

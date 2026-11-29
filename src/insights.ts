@@ -1,9 +1,11 @@
+import { ecommerceInsight } from './ecommerceInsight';
+
 export type InsightCategorySlug = 'projects' | 'technology' | 'brand-creative' | 'ventures';
 export type DivisionSlug = 'projects' | 'technology' | 'amaris' | 'ventures';
 
 export type InsightContentBlock =
   | { type: 'heading'; level: 2 | 3; text: string }
-  | { type: 'paragraph'; text: string; links?: { text: string; href: string }[] }
+  | { type: 'paragraph'; text: string; emphasis?: boolean; links?: { text: string; href: string }[] }
   | { type: 'list'; style: 'ordered' | 'unordered'; items: string[] }
   | { type: 'table'; caption?: string; headers: string[]; rows: string[][] }
   | { type: 'quote'; text: string; attribution?: string }
@@ -12,6 +14,7 @@ export type InsightContentBlock =
   | { type: 'embed'; title: string; url: string };
 
 export interface Insight {
+  language?: 'fr-MA';
   title: string;
   slug: string;
   excerpt: string;
@@ -95,6 +98,7 @@ export const INSIGHT_CATEGORIES: InsightCategory[] = [
 ];
 
 export const INSIGHTS: Insight[] = [
+  ecommerceInsight,
   {
     slug: 'market-entry-morocco',
     title: 'Market Entry in Morocco: A Practical Guide for International Companies',
@@ -944,6 +948,7 @@ export const INSIGHTS: Insight[] = [
       { type: 'paragraph', text: 'Instead of building and hosting software yourself, you subscribe to an existing platform.' },
       { type: 'paragraph', text: 'Common examples include:' },
       { type: 'list', style: 'unordered', items: ['CRM platforms', 'accounting software', 'HR systems', 'project-management tools', 'email marketing platforms', 'customer-support systems', 'collaboration tools', 'e-commerce platforms'] },
+      { type: 'paragraph', text: 'For a practical comparison of hosted, plugin-based and custom storefronts, see our French guide to building a conversion-focused e-commerce website in Morocco.', links: [{ text: 'building a conversion-focused e-commerce website in Morocco', href: '/fr/insights/creation-site-ecommerce-maroc-taux-conversion' }] },
       { type: 'paragraph', text: 'The provider develops, hosts, maintains and updates the software.' },
       { type: 'paragraph', text: 'Your company configures it and uses it.' },
       { type: 'paragraph', text: 'This model can be extremely effective when the business problem is common and the available software already solves it well.' },
@@ -1148,7 +1153,7 @@ export const INSIGHTS: Insight[] = [
     featuredImageHeight: 758,
     author: 'NEXSUS Editorial',
     publishedAt: '2026-10-31',
-    updatedAt: '2026-10-31',
+    updatedAt: '2026-11-29',
     readingTime: '10 min',
     seoTitle: 'Custom Software vs SaaS in Morocco | NEXSUS Technology',
     seoDescription: 'Compare custom software and SaaS for Moroccan businesses, including cost, flexibility, integration, scalability and when a hybrid approach makes the most sense.',
@@ -1415,6 +1420,7 @@ export const INSIGHTS: Insight[] = [
       { type: 'paragraph', text: 'For example:' },
       { type: 'quote', text: 'A confirmed customer order can update inventory, notify operations, create an invoice and update the CRM without four people re-entering the same information.' },
       { type: 'paragraph', text: 'That is where automation often creates its largest operational value.' },
+      { type: 'paragraph', text: 'Our French guide to e-commerce in Morocco explains how checkout and order fulfilment fit together.', links: [{ text: 'e-commerce in Morocco', href: '/fr/insights/creation-site-ecommerce-maroc-taux-conversion' }] },
       { type: 'heading', level: 2, text: 'Avoid automating a bad process' },
       { type: 'paragraph', text: 'Automation makes processes faster.' },
       { type: 'paragraph', text: 'That includes bad processes.' },
@@ -1525,7 +1531,7 @@ export const INSIGHTS: Insight[] = [
     featuredImageHeight: 941,
     author: 'NEXSUS Editorial',
     publishedAt: '2026-10-30',
-    updatedAt: '2026-10-30',
+    updatedAt: '2026-11-29',
     readingTime: '12 min',
     seoTitle: 'Business Process Automation in Morocco | NEXSUS Technology',
     seoDescription: 'A practical guide to business process automation in Morocco, including where to start, what to automate first, common mistakes, and how to build scalable workflows.',
@@ -1803,6 +1809,11 @@ export const INSIGHTS: Insight[] = [
         {
           "type": "paragraph",
           "text": "The sales team no longer needs to copy the information manually."
+        },
+        {
+          "type": "paragraph",
+          "text": "For online retailers, our French guide to e-commerce website development and conversion optimization covers the link between storefronts and order workflows.",
+          "links": [{"text":"e-commerce website development and conversion optimization","href":"/fr/insights/creation-site-ecommerce-maroc-taux-conversion"}]
         },
         {
           "type": "heading",
@@ -2930,7 +2941,7 @@ export const INSIGHTS: Insight[] = [
       "featuredImageHeight": 887,
       "author": "NEXSUS Editorial",
       "publishedAt": "2026-11-02",
-      "updatedAt": "2026-11-02",
+      "updatedAt": "2026-11-29",
       "readingTime": "8 min",
       "seoTitle": "Workflow Automation in Morocco: Benefits & Use Cases | NEXSUS",
       "seoDescription": "Discover how workflow automation helps Moroccan businesses save time, reduce manual errors and connect systems, with practical use cases and a clear way to start.",
@@ -5276,6 +5287,9 @@ export const INSIGHTS: Insight[] = [
     relatedTopics: ['branding', 'brand strategy', 'brand identity', 'rebranding', 'multilingual branding'],
   },
 ];
+
+export const getInsightPath = ({ slug, language }: Insight) =>
+  (language === 'fr-MA' ? '/fr' : '') + '/insights/' + slug;
 
 export const getInsight = (slug: string) => INSIGHTS.find((insight) => insight.slug === slug);
 export const getInsightCategory = (slug: string) => INSIGHT_CATEGORIES.find((category) => category.slug === slug);

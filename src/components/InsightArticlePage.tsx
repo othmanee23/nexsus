@@ -1,12 +1,12 @@
 import React from 'react';
-import type { Language } from '../i18n';
-import { getInsight, getInsightCategory, getRelatedInsights, type InsightContentBlock } from '../insights';
+import { NotFoundPage } from './NotFoundPage';
+import { getInsight, getInsightPath, getInsightCategory, getRelatedInsights, type InsightContentBlock } from '../insights';
 import { formatPublishedDate } from '../seo';
 import { Breadcrumbs } from './Breadcrumbs';
 import { InsightCard } from './InsightCard';
 
 const RichTextParagraph = ({ block }: { block: Extract<InsightContentBlock, { type: 'paragraph' }> }) => {
-  if (!block.links?.length) return <p>{block.text}</p>;
+  if (!block.links?.length) return <p>{block.emphasis ? <strong>{block.text}</strong> : block.text}</p>;
   const parts: React.ReactNode[] = [];
   let remaining = block.text;
   block.links.forEach((link, index) => {
@@ -21,7 +21,7 @@ const RichTextParagraph = ({ block }: { block: Extract<InsightContentBlock, { ty
     remaining = remaining.slice(matchIndex + link.text.length);
   });
   parts.push(remaining);
-  return <p>{parts}</p>;
+  return <p>{block.emphasis ? <strong>{parts}</strong> : parts}</p>;
 };
 
 const ContentBlock = ({ block }: { block: InsightContentBlock; key?: React.Key }) => {
@@ -55,9 +55,10 @@ const ContentBlock = ({ block }: { block: InsightContentBlock; key?: React.Key }
   }
 };
 
-export const InsightArticlePage = ({ slug, onNavigate, language: _language }: { slug: string; onNavigate: (path: string) => void; language: Language }) => {
+export const InsightArticlePage = ({ slug, route, onNavigate }: { slug: string; route: string; onNavigate: (path: string) => void }) => {
   const insight = getInsight(slug);
-  if (!insight) return null;
+  if (!insight || route !== getInsightPath(insight)) return <NotFoundPage onNavigate={onNavigate} />;
+  const isFrench = insight.language === 'fr-MA';
   const category = getInsightCategory(insight.primaryCategory)!;
   const related = getRelatedInsights(insight);
   const divisionPath = '/' + (insight.relatedDivision || insight.relatedDivisions[0]);
@@ -68,7 +69,7 @@ export const InsightArticlePage = ({ slug, onNavigate, language: _language }: { 
   };
 
   return (
-    <main className="insight-article-page" dir="ltr" lang="en">
+    <main className="insight-article-page" dir="ltr" lang={insight.language ?? 'en-MA'}>
       <article>
         <Breadcrumbs
           onNavigate={onNavigate}
@@ -84,8 +85,8 @@ export const InsightArticlePage = ({ slug, onNavigate, language: _language }: { 
           <h1>{insight.title}</h1>
           <p className="insight-article-intro">{insight.excerpt}</p>
           <dl className="insight-article-byline">
-            <div><dt>Published</dt><dd><time dateTime={insight.publishedAt}>{formatPublishedDate(insight.publishedAt)}</time></dd></div>
-            <div><dt>Author</dt><dd>{insight.author}</dd></div>
+            <div><dt>{isFrench ? 'Publié le' : 'Published'}</dt><dd><time dateTime={insight.publishedAt}>{formatPublishedDate(insight.publishedAt, insight.language)}</time></dd></div>
+            <div><dt>{isFrench ? 'Auteur' : 'Author'}</dt><dd>{insight.author}</dd></div>
           </dl>
         </header>
 

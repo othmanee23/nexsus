@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import {
   INSIGHTS,
   INSIGHT_CATEGORIES,
+  getInsightPath,
   getInsightsByCategory,
   getInsightsByDivision,
   getRelatedInsights,
@@ -88,7 +89,7 @@ for (const page of pages) {
     const division = page.baseRoute.slice(1) as 'projects' | 'technology' | 'amaris' | 'ventures';
     const category = INSIGHT_CATEGORIES.find((item) => item.division === division)!;
     addLink(page.route, '/insights/' + category.slug);
-    getInsightsByDivision(division).slice(0, 3).forEach((insight) => addLink(page.route, '/insights/' + insight.slug));
+    getInsightsByDivision(division).slice(0, 3).forEach((insight) => addLink(page.route, getInsightPath(insight)));
   }
 
   if (page.baseRoute === '/technology') addLink(page.route, RABAT_WEB_ROUTE);
@@ -99,22 +100,22 @@ for (const page of pages) {
 
   if (page.baseRoute === '/insights') {
     INSIGHT_CATEGORIES.forEach((category) => addLink(page.route, '/insights/' + category.slug));
-    INSIGHTS.forEach((insight) => addLink(page.route, '/insights/' + insight.slug));
+    INSIGHTS.forEach((insight) => addLink(page.route, getInsightPath(insight)));
   }
 
   const category = INSIGHT_CATEGORIES.find((item) => page.baseRoute === '/insights/' + item.slug);
   if (category) {
     INSIGHT_CATEGORIES.forEach((item) => addLink(page.route, '/insights/' + item.slug));
-    getInsightsByCategory(category.slug).forEach((insight) => addLink(page.route, '/insights/' + insight.slug));
+    getInsightsByCategory(category.slug).forEach((insight) => addLink(page.route, getInsightPath(insight)));
     addLink(page.route, '/' + category.division);
   }
 
-  const insight = INSIGHTS.find((item) => page.baseRoute === '/insights/' + item.slug);
+  const insight = INSIGHTS.find((item) => page.baseRoute === getInsightPath(item));
   if (insight) {
     addLink(page.route, '/insights');
     addLink(page.route, '/insights/' + insight.primaryCategory);
     addLink(page.route, '/' + (insight.relatedDivision || insight.relatedDivisions[0]));
-    getRelatedInsights(insight).forEach((item) => addLink(page.route, '/insights/' + item.slug));
+    getRelatedInsights(insight).forEach((item) => addLink(page.route, getInsightPath(item)));
     insight.content.forEach((block) => {
       if (block.type !== 'paragraph') return;
       block.links?.forEach((link) => addLink(page.route, link.href));
@@ -147,17 +148,17 @@ for (const target of homepageRequired) {
 for (const category of INSIGHT_CATEGORIES) {
   const hub = '/insights/' + category.slug;
   for (const insight of getInsightsByCategory(category.slug)) {
-    const article = '/insights/' + insight.slug;
+    const article = getInsightPath(insight);
     if (!outbound.get('/insights')?.has(article)) errors.push(`Insights root is missing ${article}`);
     if (!outbound.get(hub)?.has(article)) errors.push(`${hub} is missing ${article}`);
   }
 }
 
 for (const insight of INSIGHTS) {
-  const article = '/insights/' + insight.slug;
+  const article = getInsightPath(insight);
   const division = '/' + (insight.relatedDivision || insight.relatedDivisions[0]);
   if (!outbound.get(article)?.has(division)) errors.push(`${article} is missing its division link ${division}`);
-  if (getRelatedInsights(insight).length && ![...outbound.get(article)!].some((target) => target.startsWith('/insights/') && target !== '/insights/' + insight.primaryCategory)) {
+  if (getRelatedInsights(insight).length && ![...outbound.get(article)!].some((target) => /^(?:\/fr)?\/insights\//.test(target) && target !== '/insights/' + insight.primaryCategory)) {
     errors.push(`${article} is missing a related Insight link`);
   }
 }

@@ -170,7 +170,7 @@
   </url>
   <url>
     <loc>https://nexsus.ma/insights</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://nexsus.ma/insights/projects</loc>
@@ -178,7 +178,7 @@
   </url>
   <url>
     <loc>https://nexsus.ma/insights/technology</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://nexsus.ma/insights/brand-creative</loc>
@@ -187,6 +187,22 @@
   <url>
     <loc>https://nexsus.ma/insights/ventures</loc>
     <lastmod>2026-11-03</lastmod>
+  </url>
+  <url>
+    <loc>https://nexsus.ma/fr/insights/creation-site-ecommerce-maroc-taux-conversion</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://nexsus.ma/insights/workflow-automation-morocco</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://nexsus.ma/insights/custom-software-vs-saas-morocco</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
+    <loc>https://nexsus.ma/insights/business-process-automation-morocco</loc>
+    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://nexsus.ma/insights/brand-strategy-vs-brand-identity-morocco</loc>
@@ -201,14 +217,6 @@
     <lastmod>2026-11-02</lastmod>
   </url>
   <url>
-    <loc>https://nexsus.ma/insights/workflow-automation-morocco</loc>
-    <lastmod>2026-11-02</lastmod>
-  </url>
-  <url>
-    <loc>https://nexsus.ma/insights/custom-software-vs-saas-morocco</loc>
-    <lastmod>2026-10-31</lastmod>
-  </url>
-  <url>
     <loc>https://nexsus.ma/insights/fit-out-vs-renovation-morocco</loc>
     <lastmod>2026-10-31</lastmod>
   </url>
@@ -219,10 +227,6 @@
   <url>
     <loc>https://nexsus.ma/insights/validate-business-idea-morocco</loc>
     <lastmod>2026-10-31</lastmod>
-  </url>
-  <url>
-    <loc>https://nexsus.ma/insights/business-process-automation-morocco</loc>
-    <lastmod>2026-10-30</lastmod>
   </url>
   <url>
     <loc>https://nexsus.ma/insights/launching-a-new-brand-in-morocco</loc>

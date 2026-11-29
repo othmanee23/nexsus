@@ -48,6 +48,7 @@ export const App: React.FC = () => {
   const [language, setLanguageState] = useState<Language>(initialLanguage);
   const normalizePath = () => {
     const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
+    if (pathname.startsWith('/fr/insights/')) return pathname;
     const withoutLanguage = pathname.replace(/^\/(fr|ar)(?=\/|$)/, '') || '/';
     if (withoutLanguage === '/insight') return '/insights';
     if (withoutLanguage.startsWith('/insight/')) return withoutLanguage.replace('/insight/', '/insights/');
@@ -61,6 +62,7 @@ export const App: React.FC = () => {
     const cleanPath = path === '/' ? '' : path.replace(/^\/?/, '/');
     if (
       cleanPath.startsWith('/insights')
+      || cleanPath.startsWith('/fr/insights/')
       || cleanPath === RABAT_WEB_ROUTE
       || ['/privacy', '/terms', '/ai-transparency', '/sitemap'].includes(cleanPath)
     ) return cleanPath;
@@ -131,7 +133,7 @@ export const App: React.FC = () => {
   }, []);
 
   const categoryMatch = route.match(/^\/insights\/(projects|technology|brand-creative|ventures)$/);
-  const articleMatch = route.match(/^\/insights\/([^/]+)$/);
+  const articleMatch = route.match(/^\/(?:fr\/)?insights\/([^/]+)$/);
   const divisionMatch = route.match(/^\/(projects|technology|amaris|ventures)$/);
   const articleSlug = articleMatch && !categoryMatch ? articleMatch[1] : undefined;
   const categorySlug = categoryMatch ? (categoryMatch[1] as InsightCategorySlug) : undefined;
@@ -166,7 +168,7 @@ export const App: React.FC = () => {
         categorySlug={categorySlug}
       />
     ) : articleSlug ? (
-      <InsightArticlePage slug={articleSlug} onNavigate={handleRouteNavigate} language={language} />
+      <InsightArticlePage slug={articleSlug} route={route} onNavigate={handleRouteNavigate} />
     ) : legalMatch ? (
       <LegalPage slug={legalMatch[1] as 'privacy' | 'terms' | 'ai-transparency'} />
     ) : route === '/' ? (

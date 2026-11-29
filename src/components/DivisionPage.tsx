@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import type { Language } from '../i18n';
-import { getInsightsByDivision, INSIGHT_CATEGORIES, type DivisionSlug } from '../insights';
+import { getInsightPath, getInsightsByDivision, INSIGHT_CATEGORIES, type DivisionSlug } from '../insights';
+import { ecommerceInsight } from '../ecommerceInsight';
 import { RABAT_WEB_LABEL, RABAT_WEB_ROUTE } from '../serviceRoutes';
 import { DIVISION_LANDING_CONTENT, type DivisionParagraph } from '../divisionContent';
 import { Breadcrumbs } from './Breadcrumbs';
@@ -141,6 +142,17 @@ export const DivisionPage = ({
           <section><h2>{t.capabilities}</h2><ul>{division.bullets.map((capability) => <li key={capability}>{capability}</li>)}</ul></section>
           <section><h2>{t.approach}</h2><p>{division.approach}</p></section>
           <section><h2>{t.vision}</h2><p>{division.vision}</p></section>
+        </div>
+      )}
+
+      {slug === 'technology' && (
+        <div className="division-editorial-section">
+          <p>
+            {language === 'fr' ? 'À lire : ' : 'Read our French guide to '}
+            <a className="underline underline-offset-4" href={getInsightPath(ecommerceInsight)} lang="fr-MA">
+              création de site e-commerce au Maroc
+            </a>
+          </p>
         </div>
       )}
 

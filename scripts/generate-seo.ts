@@ -2,7 +2,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { INSIGHTS, INSIGHT_CATEGORIES, getInsightCategory, getInsightsByCategory } from '../src/insights';
+import { INSIGHTS, INSIGHT_CATEGORIES, getInsightCategory, getInsightPath, getInsightsByCategory } from '../src/insights';
 import { getSeoMetadata, INDEXABLE_ROUTES, MULTILINGUAL_ROUTES, type SeoMetadata } from '../src/seo';
 import type { Language } from '../src/i18n';
 import { RABAT_WEB_ROUTE } from '../src/serviceRoutes';
@@ -129,85 +129,87 @@ const renderSitemapEntry = (item: SitemapItem) => {
   ].filter(Boolean).join('\n');
 };
 
-const sitemapContentType = (item: SitemapItem) => {
-  if (item.route === '/' && item.language === 'en') return 'Homepage';
-  if (item.language !== 'en') return 'Localized Page';
-  if (item.route === '/insights') return 'Insights Hub';
-  if (getInsightCategory(item.route.replace('/insights/', ''))) return 'Insight Category';
-  if (INSIGHTS.some((insight) => item.route === '/insights/' + insight.slug)) return 'Insight Article';
-  return 'Core Page';
-};
-
-const sitemapLanguage = (language: Language) => ({ en: 'English', fr: 'French', ar: 'Arabic' })[language];
-
 const renderSitemapHtml = (items: SitemapItem[]) => {
-  const rows = items.map((item) => `
-              <tr data-sitemap-row>
-                <td>${sitemapContentType(item)}</td>
-                <td>${sitemapLanguage(item.metadata.language === 'fr-MA' ? 'fr' : item.language)}</td>
-                <td><a href="${escapeHtml(item.metadata.canonical)}">${escapeHtml(item.metadata.canonical)}</a></td>
-                <td>${item.lastmod}</td>
-              </tr>`).join('');
+  const insightsByPath = new Map(INSIGHTS.map((insight) => [getInsightPath(insight), insight]));
+  const groups = [
+    { id: 'pages', label: 'Main pages', items: items.filter(({ route, language }) => language === 'en' && !route.includes('/insights')) },
+    { id: 'localized', label: 'Localized pages', items: items.filter(({ language }) => language !== 'en') },
+    { id: 'hubs', label: 'Insights and categories', items: items.filter(({ route }) => route.startsWith('/insights') && !insightsByPath.has(route)) },
+    ...INSIGHT_CATEGORIES.map((category) => ({
+      id: category.slug + '-articles',
+      label: category.label + ' articles',
+      items: items.filter(({ route }) => insightsByPath.get(route)?.primaryCategory === category.slug),
+    })),
+  ].filter((group) => group.items.length > 0);
+
+  const sections = groups.map((group) => `
+      <section id="${group.id}" aria-labelledby="${group.id}-title">
+        <h2 id="${group.id}-title">${escapeHtml(group.label)} <span>${group.items.length}</span></h2>
+        <ul>
+          ${group.items.map(({ metadata, route, lastmod }) => {
+            const title = insightsByPath.get(route)?.title || metadata.title.split(' | ')[0];
+            const language = { en: 'English', fr: 'French', ar: 'Arabic' }[metadata.language.slice(0, 2)];
+            return `<li data-sitemap-row>
+              <a href="${escapeHtml(metadata.canonical)}">
+                <span class="page-title" lang="${metadata.language}" dir="auto">${escapeHtml(title)}</span>
+                <span class="path">${escapeHtml(route)}</span>
+              </a>
+              <span class="meta">${language} <time datetime="${lastmod}">${lastmod}</time></span>
+            </li>`;
+          }).join('\n')}
+        </ul>
+      </section>`).join('\n');
 
   return `<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>NEXSUS HTML Sitemap</title>
-    <meta name="description" content="Canonical, indexable NEXSUS pages available to visitors and search engines." />
+    <title>Sitemap | NEXSUS</title>
+    <meta name="description" content="Browse NEXSUS pages, services and Insights." />
     <meta name="robots" content="noindex, follow" />
     <link rel="icon" type="image/jpeg" href="/favicon.jpeg" />
     <link rel="canonical" href="${SITE_URL}/sitemap" />
     <style>
       :root { color-scheme: light; }
       * { box-sizing: border-box; }
-      body { margin: 0; background: #f5f5f2; color: #111; font-family: Arial, Helvetica, sans-serif; -webkit-font-smoothing: antialiased; }
-      main { width: min(1180px, calc(100% - 40px)); margin: 0 auto; padding: 72px 0 80px; }
-      .brand { margin: 0 0 64px; font-size: 14px; font-weight: 700; letter-spacing: .08em; }
-      .eyebrow { margin: 0 0 14px; color: #666; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-      h1 { max-width: 850px; margin: 0; font-size: clamp(40px, 7vw, 86px); font-weight: 500; letter-spacing: -.055em; line-height: .94; }
-      .intro { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 32px; margin: 34px 0 54px; }
-      .intro p { max-width: 560px; margin: 0; color: #555; font-size: 16px; line-height: 1.55; }
-      .count { white-space: nowrap; font-size: 14px; font-weight: 700; letter-spacing: .04em; }
-      .table-wrap { overflow-x: auto; border-top: 1px solid #111; background: #fff; }
-      table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-      th, td { padding: 18px 16px; border-bottom: 1px solid #deded9; text-align: left; vertical-align: top; }
-      th { color: #666; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-      td { font-size: 13px; line-height: 1.45; }
-      th:nth-child(1), td:nth-child(1) { width: 18%; }
-      th:nth-child(2), td:nth-child(2) { width: 12%; }
-      th:nth-child(3), td:nth-child(3) { width: 55%; }
-      th:nth-child(4), td:nth-child(4) { width: 15%; }
-      a { color: inherit; text-decoration: none; overflow-wrap: anywhere; }
-      a:hover, a:focus-visible { text-decoration: underline; }
-      .footer { margin: 22px 0 0; color: #777; font-size: 11px; line-height: 1.5; }
-      @media (max-width: 720px) {
-        main { width: min(100% - 24px, 1180px); padding: 34px 0 48px; }
-        .brand { margin-bottom: 42px; }
-        .intro { grid-template-columns: 1fr; gap: 18px; margin: 26px 0 38px; }
-        table { min-width: 760px; }
-        th, td { padding: 15px 12px; }
-      }
+      body { margin: 0; background: #f7f7f5; color: #161616; font: 15px/1.5 system-ui, sans-serif; }
+      main { width: min(100% - 32px, 980px); margin: auto; padding: 32px 0 64px; }
+      a { color: inherit; }
+      a:focus-visible { outline: 2px solid #161616; outline-offset: 4px; }
+      header { padding: 0 0 24px; border-bottom: 1px solid #d6d6d1; }
+      .brand { font-weight: 750; letter-spacing: .1em; }
+      h1 { margin: 20px 0 0; font-size: clamp(40px, 7vw, 70px); font-weight: 600; letter-spacing: -.05em; line-height: 1; }
+      header p { color: #555; margin: 12px 0; }
+      nav { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 20px 0 0; }
+      nav a { text-underline-offset: 3px; }
+      section { margin-top: 32px; scroll-margin-top: 16px; }
+      h2 { display: flex; align-items: baseline; gap: 10px; margin: 0 0 8px; font-size: 21px; }
+      h2 span { font-size: 13px; color: #575757; font-weight: 500; }
+      ul { margin: 0; padding: 0; list-style: none; background: #fff; border: 1px solid #d6d6d1; border-radius: 8px; }
+      li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 12px 16px; }
+      li + li { border-top: 1px solid #e3e3e0; }
+      li a { text-decoration: none; overflow-wrap: anywhere; }
+      li a:hover .page-title, li a:focus-visible .page-title { text-decoration: underline; }
+      .page-title, .path { display: block; }
+      .page-title { font-weight: 600; }
+      .path, .meta { color: #565656; font-size: 13px; }
+      .meta { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+      @media (max-width: 620px) { li { grid-template-columns: 1fr; gap: 4px; } }
     </style>
   </head>
   <body>
     <main>
-      <p class="brand">NEXSUS</p>
-      <p class="eyebrow">Technical SEO</p>
-      <h1>HTML Sitemap</h1>
-      <div class="intro">
-        <p>Canonical, indexable pages available to visitors and search engines.</p>
-        <div class="count">Total URLs: ${items.length}</div>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th scope="col">Content type</th><th scope="col">Language</th><th scope="col">URL</th><th scope="col">Last modified</th></tr></thead>
-          <tbody>${rows}
-          </tbody>
-        </table>
-      </div>
-      <p class="footer">The XML sitemap for search engines is available at <a href="/sitemap.xml">/sitemap.xml</a>.</p>
+      <header>
+        <a href="/" class="brand">NEXSUS</a>
+        <h1>Sitemap</h1>
+        <p>Browse ${items.length} pages across NEXSUS services and Insights.</p>
+        <a href="/sitemap.xml">XML sitemap</a>
+        <nav aria-label="Sitemap sections">
+          ${groups.map((group) => `<a href="#${group.id}">${escapeHtml(group.label)}</a>`).join('\n          ')}
+        </nav>
+      </header>
+${sections}
     </main>
   </body>
 </html>
@@ -231,7 +233,7 @@ const englishOnlySitemapRoutes = () => {
     if (route === '/insights') return [0, 0];
     const category = getInsightCategory(route.replace('/insights/', ''));
     if (category) return [1, categoryOrder.get(category.slug) ?? Number.MAX_SAFE_INTEGER];
-    const article = INSIGHTS.find((insight) => route === '/insights/' + insight.slug);
+    const article = INSIGHTS.find((insight) => route === getInsightPath(insight));
     if (article) return [2, articleOrder.get(article.slug) ?? Number.MAX_SAFE_INTEGER];
     return [3, 0];
   };
