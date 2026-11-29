@@ -212,6 +212,13 @@ export function RabatWebPage() {
               Salé ou Temara, que ce soit dans les résultats classiques ou sur Google Maps. Une création site web Rabat bien
               pensée pose ces fondations dès le premier jour, au lieu de corriger le tir des mois plus tard.
             </p>
+            <p>
+              Votre entreprise dispose déjà d'un site internet, mais celui-ci reste difficile à trouver sur Google ? Découvrez les{' '}
+              <a className="underline underline-offset-4" href="/fr/insights/pourquoi-site-web-napparait-pas-sur-google">
+                principales causes d'un manque de visibilité
+              </a>{' '}
+              et les solutions permettant d'améliorer son référencement naturel.
+            </p>
           </div>
           <div className="tags" aria-label="Zones desservies">
             <span className="tag">Agdal</span>

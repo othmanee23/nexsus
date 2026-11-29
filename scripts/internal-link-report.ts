@@ -12,6 +12,7 @@ import {
 import type { Language } from '../src/i18n';
 import { getSeoMetadata, INDEXABLE_ROUTES, MULTILINGUAL_ROUTES } from '../src/seo';
 import { RABAT_WEB_ROUTE } from '../src/serviceRoutes';
+import { googleVisibilityInsight } from '../src/googleVisibilityInsight';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const REPORT_PATH = join(ROOT, 'reports', 'internal-link-report.md');
@@ -96,6 +97,7 @@ for (const page of pages) {
   if (page.baseRoute === RABAT_WEB_ROUTE) {
     addLink(page.route, '/fr');
     addLink(page.route, '/fr/technology');
+    addLink(page.route, getInsightPath(googleVisibilityInsight));
   }
 
   if (page.baseRoute === '/insights') {

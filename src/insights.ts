@@ -1,4 +1,5 @@
 import { ecommerceInsight } from './ecommerceInsight';
+import { googleVisibilityInsight } from './googleVisibilityInsight';
 
 export type InsightCategorySlug = 'projects' | 'technology' | 'brand-creative' | 'ventures';
 export type DivisionSlug = 'projects' | 'technology' | 'amaris' | 'ventures';
@@ -98,6 +99,7 @@ export const INSIGHT_CATEGORIES: InsightCategory[] = [
 ];
 
 export const INSIGHTS: Insight[] = [
+  googleVisibilityInsight,
   ecommerceInsight,
   {
     slug: 'market-entry-morocco',

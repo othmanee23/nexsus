@@ -3,6 +3,7 @@ import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import type { Language } from '../i18n';
 import { getInsightPath, getInsightsByDivision, INSIGHT_CATEGORIES, type DivisionSlug } from '../insights';
 import { ecommerceInsight } from '../ecommerceInsight';
+import { googleVisibilityInsight } from '../googleVisibilityInsight';
 import { RABAT_WEB_LABEL, RABAT_WEB_ROUTE } from '../serviceRoutes';
 import { DIVISION_LANDING_CONTENT, type DivisionParagraph } from '../divisionContent';
 import { Breadcrumbs } from './Breadcrumbs';
@@ -151,6 +152,12 @@ export const DivisionPage = ({
             {language === 'fr' ? 'À lire : ' : 'Read our French guide to '}
             <a className="underline underline-offset-4" href={getInsightPath(ecommerceInsight)} lang="fr-MA">
               création de site e-commerce au Maroc
+            </a>
+          </p>
+          <p>
+            {language === 'fr' ? 'Guide SEO : ' : 'SEO guide in French: '}
+            <a className="underline underline-offset-4" href={getInsightPath(googleVisibilityInsight)} lang="fr-MA">
+              Pourquoi votre site web n'apparaît pas sur Google ?
             </a>
           </p>
         </div>
