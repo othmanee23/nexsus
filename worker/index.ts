@@ -1,3 +1,11 @@
+import { ACCOUNTANT_SEO_ROUTE, MOROCCO_CRM_ROUTE, RABAT_SEO_ROUTE } from '../src/serviceRoutes';
+
+const movedServiceRoutes = new Map([
+  ['/fr/agence-seo-rabat', RABAT_SEO_ROUTE],
+  ['/fr/agence-seo-expert-comptable-rabat', ACCOUNTANT_SEO_ROUTE],
+  ['/fr/crm-maroc', MOROCCO_CRM_ROUTE],
+]);
+
 const allowedDivisions = new Set(['group', 'amaris', 'projects', 'technology', 'ventures']);
 const retiredInsightSlugs = new Set([
   'sustainable-brand-identity',
@@ -213,6 +221,13 @@ const legacyRedirect = (url: URL) => {
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+    const movedServiceRoute = movedServiceRoutes.get(url.pathname.replace(/\/+$/, ''));
+
+    if (movedServiceRoute) {
+      if (url.hostname === 'www.nexsus.ma') url.hostname = 'nexsus.ma';
+      url.pathname = movedServiceRoute;
+      return Response.redirect(url, 308);
+    }
 
     if (url.hostname === 'www.nexsus.ma') {
       url.hostname = 'nexsus.ma';

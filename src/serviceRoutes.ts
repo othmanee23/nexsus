@@ -1,9 +1,9 @@
 export const RABAT_WEB_ROUTE = '/technology/creation-siteweb-rabat';
 export const RABAT_WEB_LABEL = 'Création site web Rabat';
 
-export const RABAT_SEO_ROUTE = '/fr/agence-seo-rabat';
-export const ACCOUNTANT_SEO_ROUTE = '/fr/agence-seo-expert-comptable-rabat';
-export const MOROCCO_CRM_ROUTE = '/fr/crm-maroc';
+export const RABAT_SEO_ROUTE = '/fr/technology/agence-seo-rabat';
+export const ACCOUNTANT_SEO_ROUTE = '/fr/technology/agence-seo-expert-comptable-rabat';
+export const MOROCCO_CRM_ROUTE = '/fr/technology/crm-maroc';
 
 export const FRENCH_SERVICES = [
   {

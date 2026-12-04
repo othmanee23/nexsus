@@ -1,3 +1,4 @@
+import { ACCOUNTANT_SEO_ROUTE } from '../../serviceRoutes';
 import { ServiceContact } from './ServiceContact';
 
 export function RabatSeoContent() {
@@ -224,7 +225,7 @@ export function RabatSeoContent() {
           <div className="grid grid-2">
             <article className="card">
               <h3>Secteurs accompagnés</h3>
-              <p>Vous dirigez un cabinet comptable ? Découvrez notre <a className="underline underline-offset-4" href="/fr/agence-seo-expert-comptable-rabat">offre SEO pour les experts-comptables à Rabat</a>.</p>
+              <p>Vous dirigez un cabinet comptable ? Découvrez notre <a className="underline underline-offset-4" href={ACCOUNTANT_SEO_ROUTE}>offre SEO pour les experts-comptables à Rabat</a>.</p>
               <p>Chaque secteur a ses propres requêtes et sa propre concurrence. Notre agence SEO Rabat adapte sa stratégie :</p>
               <ul>
                 <li>Santé : cliniques, cabinets médicaux et dentaires</li>
