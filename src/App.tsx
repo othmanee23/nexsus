@@ -8,7 +8,7 @@ import { FAQSection } from './components/FAQSection';
 import { ClientsSection } from './components/ClientsSection';
 import type { DivisionSlug, InsightCategorySlug } from './insights';
 import { LANGUAGES, Language } from './i18n';
-import { RABAT_WEB_ROUTE } from './serviceRoutes';
+import { getFrenchService, RABAT_WEB_ROUTE } from './serviceRoutes';
 
 const ContactModal = lazy(() =>
   import('./components/ContactModal').then((module) => ({ default: module.ContactModal })),
@@ -21,6 +21,9 @@ const DivisionPage = lazy(() =>
 );
 const RabatWebPage = lazy(() =>
   import('./components/RabatWebPage').then((module) => ({ default: module.RabatWebPage })),
+);
+const FrenchServicePage = lazy(() =>
+  import('./components/services/FrenchServicePage').then((module) => ({ default: module.FrenchServicePage })),
 );
 const InsightsPage = lazy(() =>
   import('./components/InsightsPage').then((module) => ({ default: module.InsightsPage })),
@@ -48,7 +51,7 @@ export const App: React.FC = () => {
   const [language, setLanguageState] = useState<Language>(initialLanguage);
   const normalizePath = () => {
     const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
-    if (pathname.startsWith('/fr/insights/')) return pathname;
+    if (pathname.startsWith('/fr/insights/') || getFrenchService(pathname)) return pathname;
     const withoutLanguage = pathname.replace(/^\/(fr|ar)(?=\/|$)/, '') || '/';
     if (withoutLanguage === '/insight') return '/insights';
     if (withoutLanguage.startsWith('/insight/')) return withoutLanguage.replace('/insight/', '/insights/');
@@ -64,6 +67,7 @@ export const App: React.FC = () => {
       cleanPath.startsWith('/insights')
       || cleanPath.startsWith('/fr/insights/')
       || cleanPath === RABAT_WEB_ROUTE
+      || getFrenchService(cleanPath)
       || ['/privacy', '/terms', '/ai-transparency', '/sitemap'].includes(cleanPath)
     ) return cleanPath;
     return targetLanguage === 'en' ? cleanPath || '/' : `/${targetLanguage}${cleanPath || ''}`;
@@ -138,6 +142,7 @@ export const App: React.FC = () => {
   const articleSlug = articleMatch && !categoryMatch ? articleMatch[1] : undefined;
   const categorySlug = categoryMatch ? (categoryMatch[1] as InsightCategorySlug) : undefined;
   const legalMatch = route.match(/^\/(privacy|terms|ai-transparency)$/);
+  const frenchService = getFrenchService(route);
   const page =
     route === '/about' ? (
       <main className="flex-1 w-full flex flex-col">
@@ -153,6 +158,8 @@ export const App: React.FC = () => {
       <ContactPage language={language} />
     ) : route === RABAT_WEB_ROUTE ? (
       <RabatWebPage />
+    ) : frenchService ? (
+      <FrenchServicePage service={frenchService} />
     ) : divisionMatch ? (
       <DivisionPage
         slug={divisionMatch[1] as DivisionSlug}

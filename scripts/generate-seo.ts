@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { INSIGHTS, INSIGHT_CATEGORIES, getInsightCategory, getInsightPath, getInsightsByCategory } from '../src/insights';
 import { getSeoMetadata, INDEXABLE_ROUTES, MULTILINGUAL_ROUTES, type SeoMetadata } from '../src/seo';
 import type { Language } from '../src/i18n';
-import { RABAT_WEB_ROUTE } from '../src/serviceRoutes';
+import { FRENCH_SERVICES, RABAT_WEB_ROUTE } from '../src/serviceRoutes';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const outputCandidates = [
@@ -21,6 +21,8 @@ const ROUTE_LAST_MODIFIED: Partial<Record<string, string>> = {
   '/terms': '2026-11-01',
   '/ai-transparency': '2026-11-01',
   [RABAT_WEB_ROUTE]: '2026-11-29',
+  '/technology': '2026-12-04',
+  ...Object.fromEntries(FRENCH_SERVICES.map(({ path }) => [path, '2026-12-04'])),
 };
 const LANGUAGES: Language[] = ['en', 'fr', 'ar'];
 

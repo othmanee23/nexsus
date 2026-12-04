@@ -1,0 +1,47 @@
+.french-service-page {
+  .price {
+    display: block;
+    margin: 14px 0 4px;
+    font-family: var(--serif);
+    font-size: 44px;
+    line-height: 1.05;
+  }
+
+  .price small {
+    display: block;
+    margin-bottom: 4px;
+    font: 500 13px var(--sans);
+  }
+
+  .price-note {
+    display: block;
+    margin-bottom: 18px;
+    color: var(--grey-500);
+    font-size: 13px;
+  }
+
+  .plan-featured {
+    background: var(--black);
+    color: var(--white);
+  }
+
+  .plan-featured p,
+  .plan-featured ul,
+  .plan-featured .price-note {
+    color: #bdbdbd;
+  }
+
+  .plan-badge {
+    display: inline-block;
+    margin-bottom: 14px;
+    padding: 4px 10px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+
+  .card .btn { margin-top: 24px; }
+  .pricing-foot { margin-top: 32px; max-width: 760px; color: var(--grey-700); font-size: 15px; }
+}

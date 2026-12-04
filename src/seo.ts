@@ -1,7 +1,7 @@
 import { ADDRESS_TEXT, CONTACT_EMAIL, CONTACT_PHONE, LEGAL_NAME, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from './config';
 import { INSIGHTS, INSIGHT_CATEGORIES, getInsight, getInsightPath, getInsightCategory, getInsightsByCategory } from './insights';
 import type { Language } from './i18n';
-import { RABAT_WEB_LABEL, RABAT_WEB_ROUTE } from './serviceRoutes';
+import { ACCOUNTANT_SEO_ROUTE, FRENCH_SERVICES, getFrenchService, RABAT_SEO_ROUTE, RABAT_WEB_LABEL, RABAT_WEB_ROUTE } from './serviceRoutes';
 
 export interface SeoMetadata {
   title: string;
@@ -270,6 +270,26 @@ export const getSeoMetadata = (route: string, language: Language = 'en'): SeoMet
     };
   }
 
+  const frenchService = getFrenchService(cleanRoute);
+  if (frenchService) {
+    return {
+      title: frenchService.title,
+      description: frenchService.description,
+      canonical: absoluteUrl(frenchService.path),
+      image: DEFAULT_IMAGE,
+      type: 'website',
+      robots: INDEXABLE_ROBOTS,
+      language: 'fr-MA',
+      alternates: [],
+      structuredData: [breadcrumbSchema([
+        { name: 'Accueil', path: '/fr' },
+        { name: 'NEXSUS Technology', path: '/fr/technology' },
+        ...(frenchService.path === ACCOUNTANT_SEO_ROUTE ? [{ name: 'Agence SEO Rabat', path: RABAT_SEO_ROUTE }] : []),
+        { name: frenchService.label, path: frenchService.path },
+      ])],
+    };
+  }
+
   if (cleanRoute === '/insights') {
     return {
       title: 'Insights | NEXSUS',
@@ -409,6 +429,7 @@ export const INDEXABLE_ROUTES = [
   '/ai-transparency',
   ...Object.keys(DIVISION_SEO).map((slug) => '/' + slug),
   RABAT_WEB_ROUTE,
+  ...FRENCH_SERVICES.map((service) => service.path),
   '/insights',
   ...INSIGHT_CATEGORIES.map((category) => '/insights/' + category.slug),
   ...INSIGHTS.map(getInsightPath),

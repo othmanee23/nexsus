@@ -5,7 +5,7 @@ import { getInsightPath, getInsightsByDivision, INSIGHT_CATEGORIES, type Divisio
 import { ecommerceInsight } from '../ecommerceInsight';
 import { googleVisibilityInsight } from '../googleVisibilityInsight';
 import { websiteRedesignInsight } from '../websiteRedesignInsight';
-import { RABAT_WEB_LABEL, RABAT_WEB_ROUTE } from '../serviceRoutes';
+import { FRENCH_SERVICES, RABAT_WEB_LABEL, RABAT_WEB_ROUTE } from '../serviceRoutes';
 import { DIVISION_LANDING_CONTENT, type DivisionParagraph } from '../divisionContent';
 import { Breadcrumbs } from './Breadcrumbs';
 import { DIVISIONS_BY_LANGUAGE } from './DivisionsGrid';
@@ -149,6 +149,12 @@ export const DivisionPage = ({
 
       {slug === 'technology' && (
         <div className="division-editorial-section">
+          <h2>{language === 'fr' ? 'Services web, SEO et CRM au Maroc' : language === 'ar' ? 'خدمات الويب وتحسين محركات البحث وإدارة العملاء في المغرب' : 'Web, SEO and CRM services in Morocco'}</h2>
+          <ul lang="fr-MA" dir="ltr" className="flex flex-wrap gap-x-6 gap-y-2 mb-4">
+            {FRENCH_SERVICES.map(({ path, label }) => (
+              <li key={path}><a className="underline underline-offset-4" href={path}>{label}</a></li>
+            ))}
+          </ul>
           <p>
             {language === 'fr' ? 'À lire : ' : 'Read our French guide to '}
             <a className="underline underline-offset-4" href={getInsightPath(ecommerceInsight)} lang="fr-MA">
