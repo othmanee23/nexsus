@@ -5,6 +5,7 @@ import { showcaseWebsiteInsight } from './showcaseWebsiteInsight';
 import { websiteRedesignInsight } from './websiteRedesignInsight';
 import { dentalAdvertisingInsight } from './dentalAdvertisingInsight';
 import { dentalSeoInsight } from './dentalSeoInsight';
+import { dentalWebsiteInsight } from './dentalWebsiteInsight';
 
 export type InsightCategorySlug = 'projects' | 'technology' | 'brand-creative' | 'ventures';
 export type DivisionSlug = 'projects' | 'technology' | 'amaris' | 'ventures';
@@ -104,6 +105,7 @@ export const INSIGHT_CATEGORIES: InsightCategory[] = [
 ];
 
 export const INSIGHTS: Insight[] = [
+  dentalWebsiteInsight,
   dentalSeoInsight,
   dentalAdvertisingInsight,
   websiteRedesignInsight,
