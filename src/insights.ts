@@ -3,6 +3,7 @@ import { googleVisibilityInsight } from './googleVisibilityInsight';
 import { websiteInstagramInsight } from './websiteInstagramInsight';
 import { showcaseWebsiteInsight } from './showcaseWebsiteInsight';
 import { websiteRedesignInsight } from './websiteRedesignInsight';
+import { dentalAdvertisingInsight } from './dentalAdvertisingInsight';
 
 export type InsightCategorySlug = 'projects' | 'technology' | 'brand-creative' | 'ventures';
 export type DivisionSlug = 'projects' | 'technology' | 'amaris' | 'ventures';
@@ -102,6 +103,7 @@ export const INSIGHT_CATEGORIES: InsightCategory[] = [
 ];
 
 export const INSIGHTS: Insight[] = [
+  dentalAdvertisingInsight,
   websiteRedesignInsight,
   showcaseWebsiteInsight,
   websiteInstagramInsight,
