@@ -20,14 +20,14 @@
     font-size: 13px;
   }
 
-  .plan-featured {
+  .card.plan-featured {
     background: var(--black);
     color: var(--white);
   }
 
-  .plan-featured p,
-  .plan-featured ul,
-  .plan-featured .price-note {
+  .card.plan-featured p,
+  .card.plan-featured ul,
+  .card.plan-featured .price-note {
     color: #bdbdbd;
   }
 
