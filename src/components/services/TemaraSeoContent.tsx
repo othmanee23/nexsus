@@ -150,7 +150,7 @@ export function TemaraSeoContent({ prerender = false }: { prerender?: boolean })
             <p>Une entreprise de construction ne cible pas nécessairement les mêmes recherches qu'une boutique en ligne, un cabinet de conseil ou un prestataire informatique.</p>
             <p>NEXSUS adapte sa démarche aux caractéristiques de chaque activité.</p>
           </div>
-          <div className="grid grid-2">
+          <div className="grid grid-2 sector-grid">
             <article className="card">
               <h3>PME et entreprises de services</h3>
               <p>Nous travaillons sur la visibilité des prestations, la structure des pages commerciales et les parcours permettant de générer des demandes de renseignements ou de devis.</p>
@@ -184,33 +184,45 @@ export function TemaraSeoContent({ prerender = false }: { prerender?: boolean })
           <ol className="steps">
             <li>
               <h3>Diagnostic initial</h3>
-              <p>Nous commençons par comprendre votre activité, vos prestations, vos clients, votre zone d'intervention et vos objectifs.</p>
-              <p>Cette phase permet d'évaluer votre présence digitale actuelle et d'identifier les principaux enjeux du projet.</p>
+              <div>
+                <p>Nous commençons par comprendre votre activité, vos prestations, vos clients, votre zone d'intervention et vos objectifs.</p>
+                <p>Cette phase permet d'évaluer votre présence digitale actuelle et d'identifier les principaux enjeux du projet.</p>
+              </div>
             </li>
             <li>
               <h3>Audit technique et éditorial</h3>
-              <p>Nous examinons l'architecture du site, son accessibilité aux moteurs de recherche, ses contenus, ses performances et ses configurations SEO.</p>
-              <p>L'objectif est de distinguer les obstacles prioritaires des optimisations secondaires.</p>
+              <div>
+                <p>Nous examinons l'architecture du site, son accessibilité aux moteurs de recherche, ses contenus, ses performances et ses configurations SEO.</p>
+                <p>L'objectif est de distinguer les obstacles prioritaires des optimisations secondaires.</p>
+              </div>
             </li>
             <li>
               <h3>Analyse des recherches et de la concurrence</h3>
-              <p>Nous étudions les intentions de recherche pertinentes, les pages existantes et l'environnement concurrentiel afin de déterminer les opportunités adaptées à votre activité.</p>
-              <p>Les décisions doivent reposer sur des données et non sur une simple accumulation de mots-clés.</p>
+              <div>
+                <p>Nous étudions les intentions de recherche pertinentes, les pages existantes et l'environnement concurrentiel afin de déterminer les opportunités adaptées à votre activité.</p>
+                <p>Les décisions doivent reposer sur des données et non sur une simple accumulation de mots-clés.</p>
+              </div>
             </li>
             <li>
               <h3>Définition de la stratégie</h3>
-              <p>Nous construisons une feuille de route associant les corrections techniques, l'optimisation des pages, le développement de contenus et les actions locales pertinentes.</p>
-              <p>Chaque intervention doit répondre à un objectif identifiable.</p>
+              <div>
+                <p>Nous construisons une feuille de route associant les corrections techniques, l'optimisation des pages, le développement de contenus et les actions locales pertinentes.</p>
+                <p>Chaque intervention doit répondre à un objectif identifiable.</p>
+              </div>
             </li>
             <li>
               <h3>Mise en œuvre</h3>
-              <p>Nous réalisons les optimisations définies dans le périmètre du projet, en tenant compte de l'architecture existante et des contraintes techniques.</p>
-              <p>Les modifications sont vérifiées avant leur mise en production.</p>
+              <div>
+                <p>Nous réalisons les optimisations définies dans le périmètre du projet, en tenant compte de l'architecture existante et des contraintes techniques.</p>
+                <p>Les modifications sont vérifiées avant leur mise en production.</p>
+              </div>
             </li>
             <li>
               <h3>Mesure et amélioration continue</h3>
-              <p>Nous analysons les résultats disponibles afin d'identifier les évolutions, les nouvelles opportunités et les prochaines améliorations.</p>
-              <p>Le référencement naturel est une démarche progressive qui nécessite un suivi adapté à la situation du site.</p>
+              <div>
+                <p>Nous analysons les résultats disponibles afin d'identifier les évolutions, les nouvelles opportunités et les prochaines améliorations.</p>
+                <p>Le référencement naturel est une démarche progressive qui nécessite un suivi adapté à la situation du site.</p>
+              </div>
             </li>
           </ol>
         </div>
@@ -257,7 +269,7 @@ export function TemaraSeoContent({ prerender = false }: { prerender?: boolean })
       <section>
         <div className="container">
           <div className="section-head"><h2>Nos ressources sur le référencement naturel et la création de sites web</h2></div>
-          <div className="grid grid-3">
+          <div className="resource-grid">
             {temaraRelatedInsights.map((insight) => <InsightCard key={insight.slug} insight={insight} headingLevel={3} />)}
           </div>
         </div>

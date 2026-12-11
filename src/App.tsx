@@ -22,13 +22,9 @@ const DivisionPage = lazy(() =>
 const RabatWebPage = lazy(() =>
   import('./components/RabatWebPage').then((module) => ({ default: module.RabatWebPage })),
 );
-const FrenchServicePage = lazy(() =>
-  Promise.all([
-    import('./components/services/FrenchServicePage'),
-    import('./components/RabatWebPage.css'),
-    import('./components/services/FrenchServicePage.css'),
-  ]).then(([module]) => ({ default: module.FrenchServicePage })),
-);
+export const loadFrenchServicePage = () =>
+  import('./components/services/FrenchServicePage').then((module) => ({ default: module.FrenchServicePage }));
+const LazyFrenchServicePage = lazy(loadFrenchServicePage);
 const InsightsPage = lazy(() =>
   import('./components/InsightsPage').then((module) => ({ default: module.InsightsPage })),
 );
@@ -44,7 +40,11 @@ const LegalPage = lazy(() =>
   import('./components/LegalPage').then((module) => ({ default: module.LegalPage })),
 );
 
-export const App: React.FC = () => {
+type AppProps = {
+  initialServicePage?: Awaited<ReturnType<typeof loadFrenchServicePage>>['default'];
+};
+
+export const App = ({ initialServicePage }: AppProps) => {
   const [contactOpen, setContactOpen] = useState(false);
   const [contactDivision, setContactDivision] = useState<string>('group');
   const initialLanguage = (): Language => {
@@ -147,6 +147,7 @@ export const App: React.FC = () => {
   const categorySlug = categoryMatch ? (categoryMatch[1] as InsightCategorySlug) : undefined;
   const legalMatch = route.match(/^\/(privacy|terms|ai-transparency)$/);
   const frenchService = getFrenchService(route);
+  const FrenchServicePage = initialServicePage ?? LazyFrenchServicePage;
   const page =
     route === '/about' ? (
       <main className="flex-1 w-full flex flex-col">
