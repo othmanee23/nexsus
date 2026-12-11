@@ -8,7 +8,7 @@ export function ServiceContact({ prerender = false }: { prerender?: boolean } = 
           <h2 id="service-contact-heading" className="mb-8">Parlons de votre projet</h2>
           {prerender
             ? <a href="/fr/contact" className="btn btn-dark">Contacter NEXSUS</a>
-            : <ContactForm language="fr" initialDivision="technology" />}
+            : <ContactForm language="fr" fixedDivision="technology" />}
         </div>
       </div>
     </section>

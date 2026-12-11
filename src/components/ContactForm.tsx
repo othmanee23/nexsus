@@ -5,12 +5,12 @@ import type { DivisionSlug } from '../insights';
 
 interface ContactFormProps {
   language: Language;
-  initialDivision?: DivisionSlug | 'group';
+  fixedDivision?: DivisionSlug;
 }
 
-export function ContactForm({ language, initialDivision = 'group' }: ContactFormProps) {
+export function ContactForm({ language, fixedDivision }: ContactFormProps) {
   const t = copy[language];
-  const [division, setDivision] = useState<string>(initialDivision);
+  const [division, setDivision] = useState('group');
   const [name, setName] = useState('');
   const [organization, setOrganization] = useState('');
   const [email, setEmail] = useState('');
@@ -30,7 +30,7 @@ export function ContactForm({ language, initialDivision = 'group' }: ContactForm
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ division, name, organization, email, message, website }),
+        body: JSON.stringify({ division: fixedDivision ?? division, name, organization, email, message, website }),
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || t.contactError);
@@ -65,33 +65,35 @@ export function ContactForm({ language, initialDivision = 'group' }: ContactForm
       />
 
       <div className="space-y-7">
-        <div>
-          <label className="text-[11px] font-sans uppercase tracking-wider text-black">
-            {t.selectDivision}
-          </label>
-          <div className="mt-3 grid grid-cols-1 gap-2 text-xs sm:grid-cols-2">
-            {[
-              { id: 'projects', label: '01 / PROJECTS' },
-              { id: 'technology', label: '02 / TECHNOLOGY & SOLUTIONS' },
-              { id: 'amaris', label: '03 / AMARIS' },
-              { id: 'ventures', label: '04 / VENTURES' },
-              { id: 'group', label: t.groupLevel.toUpperCase() },
-            ].map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setDivision(item.id)}
-                className={`border px-4 py-3 text-left uppercase tracking-wider transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-black ${
-                  division === item.id
-                    ? 'border-black bg-black text-white'
-                    : 'border-black/20 text-black/70 hover:border-black hover:text-black'
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
+        {!fixedDivision && (
+          <div>
+            <label className="text-[11px] font-sans uppercase tracking-wider text-black">
+              {t.selectDivision}
+            </label>
+            <div className="mt-3 grid grid-cols-1 gap-2 text-xs sm:grid-cols-2">
+              {[
+                { id: 'projects', label: '01 / PROJECTS' },
+                { id: 'technology', label: '02 / TECHNOLOGY & SOLUTIONS' },
+                { id: 'amaris', label: '03 / AMARIS' },
+                { id: 'ventures', label: '04 / VENTURES' },
+                { id: 'group', label: t.groupLevel.toUpperCase() },
+              ].map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setDivision(item.id)}
+                  className={`border px-4 py-3 text-left uppercase tracking-wider transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-black ${
+                    division === item.id
+                      ? 'border-black bg-black text-white'
+                      : 'border-black/20 text-black/70 hover:border-black hover:text-black'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
+        )}
 
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <label className="block">

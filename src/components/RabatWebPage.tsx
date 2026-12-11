@@ -39,7 +39,7 @@ export function RabatWebPage() {
         <div className="container">
           <div className="mx-auto max-w-3xl">
             <h2 id="rabat-contact-heading" className="mb-8">Demander un devis gratuit</h2>
-            <ContactForm language="fr" initialDivision="technology" />
+            <ContactForm language="fr" fixedDivision="technology" />
           </div>
         </div>
       </section>
