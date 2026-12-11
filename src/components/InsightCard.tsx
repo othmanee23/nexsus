@@ -6,7 +6,7 @@ import { InsightReadImage } from './InsightReadImage';
 interface InsightCardProps {
   insight: Insight;
   headingLevel?: 2 | 3;
-  onNavigate: (path: string) => void;
+  onNavigate?: (path: string) => void;
   key?: React.Key;
 }
 
@@ -15,7 +15,7 @@ export const InsightCard = ({ insight, headingLevel = 2, onNavigate }: InsightCa
   const category = getInsightCategory(insight.primaryCategory);
   const Heading = ('h' + headingLevel) as 'h2' | 'h3';
   const navigate = (event: React.MouseEvent<HTMLAnchorElement>) => {
-    if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (!onNavigate || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     onNavigate(path);
   };

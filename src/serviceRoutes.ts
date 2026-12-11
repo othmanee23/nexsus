@@ -2,6 +2,7 @@ export const RABAT_WEB_ROUTE = '/technology/creation-siteweb-rabat';
 export const RABAT_WEB_LABEL = 'Création site web Rabat';
 
 export const RABAT_SEO_ROUTE = '/fr/technology/agence-seo-rabat';
+export const TEMARA_SEO_ROUTE = '/fr/technology/agence-seo-temara';
 export const ACCOUNTANT_SEO_ROUTE = '/fr/technology/agence-seo-expert-comptable-rabat';
 export const MOROCCO_CRM_ROUTE = '/fr/technology/crm-maroc';
 
@@ -11,6 +12,12 @@ export const FRENCH_SERVICES = [
     label: 'Agence SEO Rabat',
     title: 'Agence SEO Rabat | Référencement naturel et local | NEXSUS',
     description: 'Améliorez votre visibilité à Rabat avec NEXSUS Technology. Audit SEO, référencement local, contenus et suivi des performances.',
+  },
+  {
+    path: TEMARA_SEO_ROUTE,
+    label: 'Agence SEO à Témara',
+    title: 'Agence SEO Témara | Référencement naturel | NEXSUS',
+    description: "NEXSUS, agence SEO à Témara, accompagne votre entreprise avec l'audit SEO, le référencement local et l'optimisation technique de votre site web.",
   },
   {
     path: ACCOUNTANT_SEO_ROUTE,

@@ -1,7 +1,7 @@
-import { ADDRESS_TEXT, CONTACT_EMAIL, CONTACT_PHONE, LEGAL_NAME, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from './config';
+import { ADDRESS_LINES, ADDRESS_TEXT, CONTACT_EMAIL, CONTACT_PHONE, INSTAGRAM_URL, LEGAL_NAME, LINKEDIN_URL, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from './config';
 import { INSIGHTS, INSIGHT_CATEGORIES, getInsight, getInsightPath, getInsightCategory, getInsightsByCategory } from './insights';
 import type { Language } from './i18n';
-import { ACCOUNTANT_SEO_ROUTE, FRENCH_SERVICES, getFrenchService, RABAT_SEO_ROUTE, RABAT_WEB_LABEL, RABAT_WEB_ROUTE } from './serviceRoutes';
+import { ACCOUNTANT_SEO_ROUTE, FRENCH_SERVICES, getFrenchService, RABAT_SEO_ROUTE, RABAT_WEB_LABEL, RABAT_WEB_ROUTE, TEMARA_SEO_ROUTE } from './serviceRoutes';
 
 export interface SeoMetadata {
   title: string;
@@ -167,14 +167,11 @@ export const GLOBAL_STRUCTURED_DATA = {
       foundingDate: '2025',
       address: {
         '@type': 'PostalAddress',
-        streetAddress: 'LOT ALWAHDA FATH AL KHIR N 60',
-        addressLocality: 'Temara',
+        streetAddress: ADDRESS_LINES[0],
+        addressLocality: ADDRESS_LINES[1],
         addressCountry: 'MA',
       },
-      sameAs: [
-        'https://www.instagram.com/the_nexsus_/',
-        'https://www.instagram.com/amaris_from_nexsus/',
-      ],
+      sameAs: [INSTAGRAM_URL, LINKEDIN_URL],
     },
     {
       '@type': 'WebSite',
@@ -272,21 +269,46 @@ export const getSeoMetadata = (route: string, language: Language = 'en'): SeoMet
 
   const frenchService = getFrenchService(cleanRoute);
   if (frenchService) {
+    const canonical = absoluteUrl(frenchService.path);
+    const breadcrumbs = breadcrumbSchema([
+      { name: 'Accueil', path: '/fr' },
+      { name: 'NEXSUS Technology', path: '/fr/technology' },
+      ...(frenchService.path === ACCOUNTANT_SEO_ROUTE ? [{ name: 'Agence SEO Rabat', path: RABAT_SEO_ROUTE }] : []),
+      { name: frenchService.label, path: frenchService.path },
+    ]);
+    const structuredData: SeoMetadata['structuredData'] = [breadcrumbs];
+    if (frenchService.path === TEMARA_SEO_ROUTE) {
+      const serviceId = canonical + '#service';
+      structuredData.push({
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        '@id': canonical + '#webpage',
+        url: canonical,
+        name: frenchService.title,
+        description: frenchService.description,
+        inLanguage: 'fr-MA',
+        mainEntity: { '@id': serviceId },
+      }, {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        '@id': serviceId,
+        name: 'Référencement naturel à Témara',
+        description: frenchService.description,
+        url: canonical,
+        provider: { '@id': SITE_URL + '/#organization' },
+        areaServed: { '@type': 'City', name: 'Témara' },
+      });
+    }
     return {
       title: frenchService.title,
       description: frenchService.description,
-      canonical: absoluteUrl(frenchService.path),
+      canonical,
       image: DEFAULT_IMAGE,
       type: 'website',
       robots: INDEXABLE_ROBOTS,
       language: 'fr-MA',
       alternates: [],
-      structuredData: [breadcrumbSchema([
-        { name: 'Accueil', path: '/fr' },
-        { name: 'NEXSUS Technology', path: '/fr/technology' },
-        ...(frenchService.path === ACCOUNTANT_SEO_ROUTE ? [{ name: 'Agence SEO Rabat', path: RABAT_SEO_ROUTE }] : []),
-        { name: frenchService.label, path: frenchService.path },
-      ])],
+      structuredData,
     };
   }
 

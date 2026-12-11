@@ -1,20 +1,20 @@
-import '../RabatWebPage.css';
-import './FrenchServicePage.css';
-import { ACCOUNTANT_SEO_ROUTE, MOROCCO_CRM_ROUTE, RABAT_SEO_ROUTE, type FRENCH_SERVICES } from '../../serviceRoutes';
+import { ACCOUNTANT_SEO_ROUTE, MOROCCO_CRM_ROUTE, RABAT_SEO_ROUTE, TEMARA_SEO_ROUTE, type FRENCH_SERVICES } from '../../serviceRoutes';
 import { AccountantSeoContent } from './AccountantSeoContent';
 import { MoroccoCrmContent } from './MoroccoCrmContent';
 import { RabatSeoContent } from './RabatSeoContent';
+import { TemaraSeoContent } from './TemaraSeoContent';
 
 const serviceContents = {
   [RABAT_SEO_ROUTE]: RabatSeoContent,
+  [TEMARA_SEO_ROUTE]: TemaraSeoContent,
   [ACCOUNTANT_SEO_ROUTE]: AccountantSeoContent,
   [MOROCCO_CRM_ROUTE]: MoroccoCrmContent,
 };
 
-export function FrenchServicePage({ service }: { service: typeof FRENCH_SERVICES[number] }) {
+export function FrenchServicePage({ service, prerender = false }: { service: typeof FRENCH_SERVICES[number]; prerender?: boolean }) {
   const Content = serviceContents[service.path];
   return (
-    <main className="rabat-web-page french-service-page" lang="fr-MA" dir="ltr">
+    <main className={'rabat-web-page french-service-page' + (service.path === TEMARA_SEO_ROUTE ? ' temara-seo-page' : '')} lang="fr-MA" dir="ltr">
       <nav className="container breadcrumb" aria-label="Fil d’Ariane">
         <ol>
           <li><a href="/fr">Accueil</a></li>
@@ -23,7 +23,7 @@ export function FrenchServicePage({ service }: { service: typeof FRENCH_SERVICES
           <li aria-current="page">{service.label}</li>
         </ol>
       </nav>
-      <Content />
+      <Content prerender={prerender} />
     </main>
   );
 }
