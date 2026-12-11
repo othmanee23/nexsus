@@ -1,4 +1,4 @@
-import { ACCOUNTANT_SEO_ROUTE } from '../../serviceRoutes';
+import { ACCOUNTANT_SEO_ROUTE, TEMARA_SEO_ROUTE } from '../../serviceRoutes';
 import { ServiceContact } from './ServiceContact';
 
 export function RabatSeoContent() {
@@ -198,6 +198,7 @@ export function RabatSeoContent() {
               dans plusieurs villes de la région Rabat-Salé-Kénitra. Dans tous les cas, une agence SEO Rabat doit adapter la
               stratégie à la zone réellement desservie par votre activité.
             </p>
+            <p>Votre entreprise est implantée à Témara ? Découvrez notre accompagnement en <a className="underline underline-offset-4" href={TEMARA_SEO_ROUTE}>référencement naturel à Témara</a>.</p>
           </div>
           <div className="tags" aria-label="Zones desservies">
             <span className="tag">Agdal</span>

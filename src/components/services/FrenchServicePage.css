@@ -45,3 +45,9 @@
   .card .btn { margin-top: 24px; }
   .pricing-foot { margin-top: 32px; max-width: 760px; color: var(--grey-700); font-size: 15px; }
 }
+
+.temara-seo-page {
+  .card p + p, .steps p + p { margin-top: 12px; }
+  .faq summary h3 { font: inherit; margin: 0; }
+  .faq summary:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+}

@@ -23,7 +23,11 @@ const RabatWebPage = lazy(() =>
   import('./components/RabatWebPage').then((module) => ({ default: module.RabatWebPage })),
 );
 const FrenchServicePage = lazy(() =>
-  import('./components/services/FrenchServicePage').then((module) => ({ default: module.FrenchServicePage })),
+  Promise.all([
+    import('./components/services/FrenchServicePage'),
+    import('./components/RabatWebPage.css'),
+    import('./components/services/FrenchServicePage.css'),
+  ]).then(([module]) => ({ default: module.FrenchServicePage })),
 );
 const InsightsPage = lazy(() =>
   import('./components/InsightsPage').then((module) => ({ default: module.InsightsPage })),
