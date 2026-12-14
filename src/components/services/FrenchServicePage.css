@@ -46,7 +46,7 @@
   .pricing-foot { margin-top: 32px; max-width: 760px; color: var(--grey-700); font-size: 15px; }
 }
 
-.temara-seo-page {
+.temara-service-page {
   .breadcrumb ol { gap: 4px 8px; }
   .hero { padding-block: clamp(36px, 5vw, 72px) clamp(48px, 7vw, 88px); }
   .hero h1 { max-width: 19ch; font-size: clamp(36px, 6vw, 80px); }

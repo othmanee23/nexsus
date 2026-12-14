@@ -48,8 +48,9 @@ export const App = ({ initialServicePage }: AppProps) => {
   const [contactOpen, setContactOpen] = useState(false);
   const [contactDivision, setContactDivision] = useState<string>('group');
   const initialLanguage = (): Language => {
-    if (window.location.pathname.startsWith('/fr')) return 'fr';
-    if (window.location.pathname.startsWith('/ar')) return 'ar';
+    const pathname = window.location.pathname.replace(/\/+$/, '');
+    if (pathname.startsWith('/fr') || getFrenchService(pathname)) return 'fr';
+    if (pathname.startsWith('/ar')) return 'ar';
     return 'en';
   };
   const [language, setLanguageState] = useState<Language>(initialLanguage);

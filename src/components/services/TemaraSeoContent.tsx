@@ -3,7 +3,7 @@ import { dentalSeoInsight } from '../../dentalSeoInsight';
 import { ecommerceInsight } from '../../ecommerceInsight';
 import { googleVisibilityInsight } from '../../googleVisibilityInsight';
 import { getInsightPath } from '../../insights';
-import { RABAT_SEO_ROUTE, RABAT_WEB_ROUTE } from '../../serviceRoutes';
+import { RABAT_SEO_ROUTE, TEMARA_WEB_ROUTE } from '../../serviceRoutes';
 import { showcaseWebsiteInsight } from '../../showcaseWebsiteInsight';
 import { websiteInstagramInsight } from '../../websiteInstagramInsight';
 import { websiteRedesignInsight } from '../../websiteRedesignInsight';
@@ -236,7 +236,7 @@ export function TemaraSeoContent({ prerender = false }: { prerender?: boolean })
             <p>Une architecture mal conçue, une gestion incorrecte des URL ou des problèmes de rendu peuvent limiter l'efficacité d'une stratégie SEO.</p>
             <p>NEXSUS Technology associe expertise en développement web et référencement naturel afin d'intervenir directement sur les éléments techniques qui influencent la visibilité d'une plateforme.</p>
             <p>Cette approche permet d'aller au-delà des recommandations théoriques et d'étudier les corrections adaptées à l'environnement réel du site.</p>
-            <p>Lorsqu'une entreprise souhaite créer une nouvelle plateforme ou moderniser son site existant, notre expertise en <a className="underline underline-offset-4" href={RABAT_WEB_ROUTE}>création de sites web professionnels</a> permet d'intégrer les enjeux SEO dès la conception.</p>
+            <p>Lorsqu'une entreprise souhaite créer une nouvelle plateforme ou moderniser son site existant, notre offre de <a className="underline underline-offset-4" href={TEMARA_WEB_ROUTE}>création de sites web à Témara</a> permet d'intégrer les enjeux SEO dès la conception.</p>
             <p>Pour les entreprises qui souhaitent présenter leurs services en ligne, notre guide explique <a className="underline underline-offset-4" href={getInsightPath(showcaseWebsiteInsight)}>pourquoi investir dans un site vitrine au Maroc</a>.</p>
           </div>
         </div>

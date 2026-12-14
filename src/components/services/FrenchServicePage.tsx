@@ -1,12 +1,14 @@
-import { ACCOUNTANT_SEO_ROUTE, MOROCCO_CRM_ROUTE, RABAT_SEO_ROUTE, TEMARA_SEO_ROUTE, type FRENCH_SERVICES } from '../../serviceRoutes';
+import { ACCOUNTANT_SEO_ROUTE, isTemaraService, MOROCCO_CRM_ROUTE, RABAT_SEO_ROUTE, TEMARA_SEO_ROUTE, TEMARA_WEB_ROUTE, type FRENCH_SERVICES } from '../../serviceRoutes';
 import { AccountantSeoContent } from './AccountantSeoContent';
 import { MoroccoCrmContent } from './MoroccoCrmContent';
 import { RabatSeoContent } from './RabatSeoContent';
 import { TemaraSeoContent } from './TemaraSeoContent';
+import { TemaraWebContent } from './TemaraWebContent';
 
 const serviceContents = {
   [RABAT_SEO_ROUTE]: RabatSeoContent,
   [TEMARA_SEO_ROUTE]: TemaraSeoContent,
+  [TEMARA_WEB_ROUTE]: TemaraWebContent,
   [ACCOUNTANT_SEO_ROUTE]: AccountantSeoContent,
   [MOROCCO_CRM_ROUTE]: MoroccoCrmContent,
 };
@@ -14,7 +16,7 @@ const serviceContents = {
 export function FrenchServicePage({ service, prerender = false }: { service: typeof FRENCH_SERVICES[number]; prerender?: boolean }) {
   const Content = serviceContents[service.path];
   return (
-    <main className={'rabat-web-page french-service-page' + (service.path === TEMARA_SEO_ROUTE ? ' temara-seo-page' : '')} lang="fr-MA" dir="ltr">
+    <main className={'rabat-web-page french-service-page' + (isTemaraService(service.path) ? ' temara-service-page' : '')} lang="fr-MA" dir="ltr">
       <nav className="container breadcrumb" aria-label="Fil d’Ariane">
         <ol>
           <li><a href="/fr">Accueil</a></li>

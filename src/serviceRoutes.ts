@@ -1,5 +1,6 @@
 export const RABAT_WEB_ROUTE = '/technology/creation-siteweb-rabat';
 export const RABAT_WEB_LABEL = 'Création site web Rabat';
+export const TEMARA_WEB_ROUTE = '/technology/creation-siteweb-temara';
 
 export const RABAT_SEO_ROUTE = '/fr/technology/agence-seo-rabat';
 export const TEMARA_SEO_ROUTE = '/fr/technology/agence-seo-temara';
@@ -7,6 +8,12 @@ export const ACCOUNTANT_SEO_ROUTE = '/fr/technology/agence-seo-expert-comptable-
 export const MOROCCO_CRM_ROUTE = '/fr/technology/crm-maroc';
 
 export const FRENCH_SERVICES = [
+  {
+    path: TEMARA_WEB_ROUTE,
+    label: 'Création de site web à Témara',
+    title: 'Création site web Témara | NEXSUS Technology',
+    description: 'NEXSUS Technology, agence web à Témara, crée des sites vitrines, boutiques en ligne et plateformes sur mesure. Demandez votre devis gratuit.',
+  },
   {
     path: RABAT_SEO_ROUTE,
     label: 'Agence SEO Rabat',
@@ -34,3 +41,5 @@ export const FRENCH_SERVICES = [
 ] as const;
 
 export const getFrenchService = (path: string) => FRENCH_SERVICES.find((service) => service.path === path);
+
+export const isTemaraService = (path: string) => path === TEMARA_SEO_ROUTE || path === TEMARA_WEB_ROUTE;

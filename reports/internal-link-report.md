@@ -2,10 +2,10 @@
 
 Generated from the canonical route model, global navigation, division listings, category hubs, Insight body links, and related-content graph.
 
-- Pages audited: 54
-- Internal edges: 830
+- Pages audited: 55
+- Internal edges: 846
 - Indexable orphan pages: 0
-- Sitemap URLs: 54
+- Sitemap URLs: 55
 
 Inbound and outbound counts use unique linking pages and unique canonical destinations.
 
@@ -13,20 +13,20 @@ Inbound and outbound counts use unique linking pages and unique canonical destin
 | --- | ---: | ---: | --- | --- | --- |
 | https://nexsus.ma/ | 35 | 10 | No | Yes | Indexable |
 | https://nexsus.ma/about | 35 | 10 | No | Yes | Indexable |
-| https://nexsus.ma/ai-transparency | 53 | 10 | No | Yes | Indexable |
+| https://nexsus.ma/ai-transparency | 54 | 10 | No | Yes | Indexable |
 | https://nexsus.ma/amaris | 35 | 14 | No | Yes | Indexable |
 | https://nexsus.ma/ar | 6 | 10 | No | Yes | Indexable |
 | https://nexsus.ma/ar/about | 6 | 10 | No | Yes | Indexable |
 | https://nexsus.ma/ar/amaris | 6 | 14 | No | Yes | Indexable |
 | https://nexsus.ma/ar/contact | 6 | 10 | No | Yes | Indexable |
 | https://nexsus.ma/ar/projects | 6 | 14 | No | Yes | Indexable |
-| https://nexsus.ma/ar/technology | 6 | 20 | No | Yes | Indexable |
+| https://nexsus.ma/ar/technology | 6 | 21 | No | Yes | Indexable |
 | https://nexsus.ma/ar/ventures | 6 | 14 | No | Yes | Indexable |
 | https://nexsus.ma/contact | 35 | 10 | No | Yes | Indexable |
-| https://nexsus.ma/fr | 11 | 10 | No | Yes | Indexable |
-| https://nexsus.ma/fr/about | 10 | 10 | No | Yes | Indexable |
-| https://nexsus.ma/fr/amaris | 14 | 14 | No | Yes | Indexable |
-| https://nexsus.ma/fr/contact | 18 | 10 | No | Yes | Indexable |
+| https://nexsus.ma/fr | 12 | 10 | No | Yes | Indexable |
+| https://nexsus.ma/fr/about | 11 | 10 | No | Yes | Indexable |
+| https://nexsus.ma/fr/amaris | 15 | 14 | No | Yes | Indexable |
+| https://nexsus.ma/fr/contact | 19 | 10 | No | Yes | Indexable |
 | https://nexsus.ma/fr/insights/creation-site-ecommerce-maroc-taux-conversion | 10 | 23 | No | Yes | Indexable |
 | https://nexsus.ma/fr/insights/creation-site-vitrine-maroc | 9 | 20 | No | Yes | Indexable |
 | https://nexsus.ma/fr/insights/creation-site-web-cabinet-dentaire-maroc | 9 | 20 | No | Yes | Indexable |
@@ -35,14 +35,14 @@ Inbound and outbound counts use unique linking pages and unique canonical destin
 | https://nexsus.ma/fr/insights/pourquoi-site-web-napparait-pas-sur-google | 10 | 21 | No | Yes | Indexable |
 | https://nexsus.ma/fr/insights/referencement-naturel-dentiste-maroc | 7 | 19 | No | Yes | Indexable |
 | https://nexsus.ma/fr/insights/refonte-site-internet-maroc | 13 | 21 | No | Yes | Indexable |
-| https://nexsus.ma/fr/projects | 10 | 14 | No | Yes | Indexable |
-| https://nexsus.ma/fr/technology | 19 | 20 | No | Yes | Indexable |
+| https://nexsus.ma/fr/projects | 11 | 14 | No | Yes | Indexable |
+| https://nexsus.ma/fr/technology | 20 | 21 | No | Yes | Indexable |
 | https://nexsus.ma/fr/technology/agence-seo-expert-comptable-rabat | 4 | 12 | No | Yes | Indexable |
 | https://nexsus.ma/fr/technology/agence-seo-rabat | 8 | 13 | No | Yes | Indexable |
-| https://nexsus.ma/fr/technology/agence-seo-temara | 4 | 19 | No | Yes | Indexable |
+| https://nexsus.ma/fr/technology/agence-seo-temara | 5 | 19 | No | Yes | Indexable |
 | https://nexsus.ma/fr/technology/crm-maroc | 5 | 11 | No | Yes | Indexable |
-| https://nexsus.ma/fr/ventures | 10 | 14 | No | Yes | Indexable |
-| https://nexsus.ma/insights | 53 | 34 | No | Yes | Indexable |
+| https://nexsus.ma/fr/ventures | 11 | 14 | No | Yes | Indexable |
+| https://nexsus.ma/insights | 54 | 34 | No | Yes | Indexable |
 | https://nexsus.ma/insights/brand-creative | 10 | 17 | No | Yes | Indexable |
 | https://nexsus.ma/insights/brand-strategy-vs-brand-identity-morocco | 7 | 15 | No | Yes | Indexable |
 | https://nexsus.ma/insights/branding-cost-morocco | 7 | 14 | No | Yes | Indexable |
@@ -59,9 +59,10 @@ Inbound and outbound counts use unique linking pages and unique canonical destin
 | https://nexsus.ma/insights/validate-business-idea-morocco | 7 | 14 | No | Yes | Indexable |
 | https://nexsus.ma/insights/ventures | 10 | 17 | No | Yes | Indexable |
 | https://nexsus.ma/insights/workflow-automation-morocco | 7 | 16 | No | Yes | Indexable |
-| https://nexsus.ma/privacy | 53 | 10 | No | Yes | Indexable |
+| https://nexsus.ma/privacy | 54 | 10 | No | Yes | Indexable |
 | https://nexsus.ma/projects | 35 | 14 | No | Yes | Indexable |
-| https://nexsus.ma/technology | 35 | 20 | No | Yes | Indexable |
+| https://nexsus.ma/technology | 35 | 21 | No | Yes | Indexable |
 | https://nexsus.ma/technology/creation-siteweb-rabat | 12 | 17 | No | Yes | Indexable |
-| https://nexsus.ma/terms | 53 | 10 | No | Yes | Indexable |
+| https://nexsus.ma/technology/creation-siteweb-temara | 4 | 13 | No | Yes | Indexable |
+| https://nexsus.ma/terms | 54 | 10 | No | Yes | Indexable |
 | https://nexsus.ma/ventures | 35 | 14 | No | Yes | Indexable |

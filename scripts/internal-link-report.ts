@@ -11,7 +11,7 @@ import {
 } from '../src/insights';
 import type { Language } from '../src/i18n';
 import { getSeoMetadata, INDEXABLE_ROUTES, MULTILINGUAL_ROUTES } from '../src/seo';
-import { ACCOUNTANT_SEO_ROUTE, FRENCH_SERVICES, getFrenchService, RABAT_SEO_ROUTE, RABAT_WEB_ROUTE, TEMARA_SEO_ROUTE } from '../src/serviceRoutes';
+import { ACCOUNTANT_SEO_ROUTE, FRENCH_SERVICES, getFrenchService, RABAT_SEO_ROUTE, RABAT_WEB_ROUTE, TEMARA_SEO_ROUTE, TEMARA_WEB_ROUTE } from '../src/serviceRoutes';
 import { temaraRelatedInsights } from '../src/components/services/TemaraSeoContent';
 import { dentalSeoInsight } from '../src/dentalSeoInsight';
 import { googleVisibilityInsight } from '../src/googleVisibilityInsight';
@@ -109,8 +109,12 @@ for (const page of pages) {
   }
   if (page.baseRoute === TEMARA_SEO_ROUTE) {
     addLink(page.route, RABAT_SEO_ROUTE);
-    addLink(page.route, RABAT_WEB_ROUTE);
+    addLink(page.route, TEMARA_WEB_ROUTE);
     [...temaraRelatedInsights, dentalSeoInsight].forEach((insight) => addLink(page.route, getInsightPath(insight)));
+  }
+  if (page.baseRoute === TEMARA_WEB_ROUTE) {
+    addLink(page.route, TEMARA_SEO_ROUTE);
+    addLink(page.route, RABAT_WEB_ROUTE);
   }
   if (page.baseRoute === ACCOUNTANT_SEO_ROUTE) addLink(page.route, RABAT_SEO_ROUTE);
   if (page.baseRoute === RABAT_WEB_ROUTE) {

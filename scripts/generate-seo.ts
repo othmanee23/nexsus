@@ -8,7 +8,7 @@ import { FrenchServicePage } from '../src/components/services/FrenchServicePage'
 import { INSIGHTS, INSIGHT_CATEGORIES, getInsightCategory, getInsightPath, getInsightsByCategory } from '../src/insights';
 import { getSeoMetadata, GLOBAL_STRUCTURED_DATA, INDEXABLE_ROUTES, MULTILINGUAL_ROUTES, type SeoMetadata } from '../src/seo';
 import type { Language } from '../src/i18n';
-import { FRENCH_SERVICES, RABAT_WEB_ROUTE, TEMARA_SEO_ROUTE } from '../src/serviceRoutes';
+import { FRENCH_SERVICES, getFrenchService, isTemaraService, RABAT_WEB_ROUTE, TEMARA_SEO_ROUTE, TEMARA_WEB_ROUTE } from '../src/serviceRoutes';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const outputCandidates = [
@@ -26,7 +26,8 @@ const ROUTE_LAST_MODIFIED: Partial<Record<string, string>> = {
   [RABAT_WEB_ROUTE]: '2026-11-29',
   '/technology': '2026-12-04',
   ...Object.fromEntries(FRENCH_SERVICES.map(({ path }) => [path, '2026-12-04'])),
-  [TEMARA_SEO_ROUTE]: '2026-12-11',
+  [TEMARA_SEO_ROUTE]: '2026-12-14',
+  [TEMARA_WEB_ROUTE]: '2026-12-14',
 };
 const LANGUAGES: Language[] = ['en', 'fr', 'ar'];
 
@@ -89,8 +90,8 @@ const writeRoute = async (template: string, route: string, language: Language) =
   const destination = outputPath(localizedRoute);
   await mkdir(dirname(destination), { recursive: true });
   let html = renderHead(template, metadata);
-  if (route === TEMARA_SEO_ROUTE) {
-    const service = FRENCH_SERVICES.find(({ path }) => path === TEMARA_SEO_ROUTE)!;
+  const service = getFrenchService(route);
+  if (service && isTemaraService(service.path)) {
     const body = renderToString(createElement(FrenchServicePage, { service, prerender: true }));
     html = html
       .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`)

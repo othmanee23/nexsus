@@ -1,7 +1,7 @@
 import { ADDRESS_LINES, ADDRESS_TEXT, CONTACT_EMAIL, CONTACT_PHONE, INSTAGRAM_URL, LEGAL_NAME, LINKEDIN_URL, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from './config';
 import { INSIGHTS, INSIGHT_CATEGORIES, getInsight, getInsightPath, getInsightCategory, getInsightsByCategory } from './insights';
 import type { Language } from './i18n';
-import { ACCOUNTANT_SEO_ROUTE, FRENCH_SERVICES, getFrenchService, RABAT_SEO_ROUTE, RABAT_WEB_LABEL, RABAT_WEB_ROUTE, TEMARA_SEO_ROUTE } from './serviceRoutes';
+import { ACCOUNTANT_SEO_ROUTE, FRENCH_SERVICES, getFrenchService, isTemaraService, RABAT_SEO_ROUTE, RABAT_WEB_LABEL, RABAT_WEB_ROUTE, TEMARA_SEO_ROUTE } from './serviceRoutes';
 
 export interface SeoMetadata {
   title: string;
@@ -277,7 +277,7 @@ export const getSeoMetadata = (route: string, language: Language = 'en'): SeoMet
       { name: frenchService.label, path: frenchService.path },
     ]);
     const structuredData: SeoMetadata['structuredData'] = [breadcrumbs];
-    if (frenchService.path === TEMARA_SEO_ROUTE) {
+    if (isTemaraService(frenchService.path)) {
       const serviceId = canonical + '#service';
       structuredData.push({
         '@context': 'https://schema.org',
@@ -292,7 +292,7 @@ export const getSeoMetadata = (route: string, language: Language = 'en'): SeoMet
         '@context': 'https://schema.org',
         '@type': 'Service',
         '@id': serviceId,
-        name: 'Référencement naturel à Témara',
+        name: frenchService.path === TEMARA_SEO_ROUTE ? 'Référencement naturel à Témara' : frenchService.label,
         description: frenchService.description,
         url: canonical,
         provider: { '@id': SITE_URL + '/#organization' },
